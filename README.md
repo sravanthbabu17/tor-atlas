@@ -1,5 +1,7 @@
 # Tor Atlas
 
+**[Open Tor Atlas](https://sravanthbabu17.github.io/tor-atlas/)**
+
 An interactive visual study guide to Tor pluggable transports, censorship resistance, attacks, defenses and performance trade-offs. Includes eight lessons, a reading guide, source comparisons, a survey planning desk, and viva practice.
 
 ## Start studying
