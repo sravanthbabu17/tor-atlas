@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+Tor-Atlas-notes*.md
+*.pdf
+.env
+.env.*
