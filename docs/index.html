@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tor Atlas · A visual study guide</title>
+<meta name="description" content="Explore Tor pluggable transports, follow the evidence and practise defending your research survey.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css">
+</head>
+<body><a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to lesson</a>
+<header><div class="top">
+<a class="brand" href="#learn/0"><img src="mark.svg" alt="" width="39" height="43">Tor Atlas</a>
+<nav id="tabs" aria-label="Main"></nav>
+<button id="searchBtn" onclick="openIndex()" aria-label="Search lessons, terms and sources"></button>
+</div></header>
+<div id="frame"><aside id="rail"></aside><main id="content" tabindex="-1"></main></div>
+<dialog id="modal" aria-label="Study resources"></dialog>
+<div id="notice" role="status"></div>
+<script src="sources.js"></script><script src="landscape.js"></script><script src="lessons.js"></script><script src="practice.js"></script><script src="research.js"></script><script src="app.js"></script>
+</body></html>
