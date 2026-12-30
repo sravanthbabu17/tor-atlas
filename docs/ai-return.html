@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Return to Tor Atlas</title><style>body{font:18px/1.6 system-ui;color:#281d44;max-width:33rem;margin:14vh auto;padding:24px}h1{color:#673ccc}</style></head>
+<body><h1>Tor Atlas</h1><p id="status">Sign-in did not finish. Return to the original tab and try again.</p>
+<script>
+(()=>{
+ const params=new URLSearchParams(location.search),state=params.get('state'),code=params.get('code')
+ history.replaceState(null,'',location.pathname)
+ if(!/^[A-Za-z0-9_-]{43}$/.test(state||'')||!code)return
+ const c=new BroadcastChannel('atlas-v6-'+state),msg=document.getElementById('status')
+ msg.textContent='Return to the tab where you started Tor Atlas to finish connecting.'
+ c.onmessage=({data})=>{
+  if(data?.received){c.close();msg.textContent='Return to Tor Atlas to choose whether to send your passage. You can close this tab.';window.close()}
+ }
+ c.postMessage({state,code})
+})()
+</script></body></html>

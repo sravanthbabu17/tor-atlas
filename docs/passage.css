@@ -1,0 +1,96 @@
+/* Visual reading desk */
+.vxPage .pgStory .vxSimple{font-size:1.04rem;line-height:1.52}
+.vxStory .vxLine .cap{max-width:76%;min-width:0;display:block}
+.pgCloudBox,.scTry,.scBoard,.pgDetail{padding:18px;border:1px solid var(--line);border-radius:16px;margin:17px 0}
+.pgCloudBox{padding:15px;background:#f8f6ff;font-size:.92rem}
+.pgCloudBox button{width:100%;margin:4px 0}
+.pgCloudBox p,.pgCloudBox summary{font-size:.86rem}
+.pgCloudBox .primary:disabled{opacity:.6;cursor:progress}
+#pgStatus:not(:empty){padding:9px 11px;background:white;border-radius:10px;color:#39286d}
+#pgGo{margin:-4px 0 0;font-size:.87rem}
+.scBoard{background:#f8f6fe;border-color:#e4def9;padding:12px}
+.scSwitch{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.scSwitch button{font-size:.84rem;min-height:44px;padding:7px;line-height:1.18;border-radius:10px;gap:6px;color:#595470}
+.scSwitch button[aria-pressed=true]{background:var(--violet);color:white;box-shadow:0 2px 6px #643cba24}
+.scSwitch button b{display:grid;place-items:center;border-radius:50%;background:#ffffffb8;color:#583cbf;font-size:.79rem;width:21px;height:21px;flex-shrink:0}
+.scSwitch button:hover:not([aria-pressed=true]){background:white}
+.scScene{position:relative;margin:19px 2% 2px;height:243px;background-image:radial-gradient(#dcd5f5 1px,transparent 1px);background-size:14px 14px}
+.scScene>svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.scEdges path{stroke:#c4bfd9;stroke-width:2;fill:none;stroke-dasharray:4 6}
+[data-scene="0"] .scFind,[data-scene="1"] .scMeet,[data-scene="2"] .scTest,[data-scene="3"] :is(.scTest,.scSend){stroke:#6b4bd1;stroke-width:3;stroke-dasharray:none;marker-end:url(#scHead);marker-start:url(#scHead)}
+.scNode{position:absolute;transform:translate(-50%,-50%);padding:7px 3px;border:1px solid #e6e3ef;border-radius:13px;width:clamp(78px,17%,110px);background:#fff;text-align:center;line-height:1.18;color:var(--muted);box-shadow:0 4px 7px #48278606}
+.scNode strong{display:block;font-size:.94rem}
+.scNode small{font-size:.76rem;line-height:1.3}
+.scNode .vxArt{margin:0 auto 2px;width:50px}
+.scN2,.scN3,[data-scene="0"] .scN0,[data-scene="1"] .scN1,[data-scene="3"] .scN4{border-color:#a68eea;color:#40298d;box-shadow:0 3px 6px #714bdf14}
+.scN2{background:#fff5da;border-color:#ebc682;color:#593f22}
+.scN3{background:#e8faf5;border-color:#80cebd;color:#125b4d}
+.scTag{position:absolute;transform:translateX(-50%);top:59%;display:none;background:#f8f6fe;padding:1px 3px;font-size:.82rem;color:#5733b9}
+.scLeft{left:30%}.scRight{left:70%}
+[data-scene="2"] .scLeft,[data-scene="3"] .scTag{display:block}
+.scCaption{background:white;padding:16px;border-radius:12px;border:1px solid #e9e3fa}
+.scCaption h3{font-size:1.08rem}
+.scCaption p,.pgPart p,.scTry p,.pgDetail p{margin:5px 0 10px;line-height:1.5}
+.scCaption details p,.scTry details p{font-size:.95rem;margin:10px 0 0}
+.pgRead{margin:22px 0}.pgRead>small{margin:2px 0 13px}
+.pgPart{margin:9px 0;border-radius:14px;border:1px solid var(--line);scroll-margin-top:16px;padding:0 15px}
+.pgPart[open]{border-color:#d2c4f6;padding-bottom:14px}
+.pgPart>summary{padding:12px 0;color:var(--ink);font-size:1rem}
+.pgPart em,.pgFlow i{width:27px;height:27px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:.85rem;font-style:normal;color:var(--violet);background:var(--light)}
+.pgPart[open] em{background:var(--violet);color:white}
+.pgOriginal{margin-top:11px}
+.pgOriginal p{white-space:pre-wrap;background:#f8f8fb;padding:12px;font-size:.95rem;border-radius:10px}
+.pgDetail{margin:11px 0;padding:12px 15px;background:#f8f6fd;border:none;border-radius:12px;font-size:.955rem}
+.pgDetail b{color:#5d4399}.pgDetail p{margin-bottom:0}
+.scTry{padding:20px}.scTry h3{margin:6px 0}
+.scTry .cap{font-size:.75rem;line-height:1.55}
+.scFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.scFields label{font-size:.88rem;min-width:0}
+.scFields input,.scFields select{display:block;margin-top:6px;padding:10px 9px;font-weight:450;appearance:auto;background:#fff}
+.scVerdict{padding:14px 16px;border-radius:12px;background:#e8f9f4;color:#0d6756;margin-bottom:10px}
+.scVerdict p{margin:4px 0;color:var(--ink);font-size:.95rem}
+.scWarn{background:#fff3dc;color:#93510d}
+.scTry details{margin-top:8px}.pgCredit{margin:17px 0}
+.pgFlow{display:grid;gap:10px;margin:18px 0}
+.pgFlow button{display:grid;grid-template-columns:28px 1fr .8fr 1fr;gap:10px;text-align:center;align-items:center;width:100%;font-size:.94rem}
+.pgFlow button span{padding:13px 10px;border-radius:11px;color:#533c24;background:#fff2cf;display:grid;place-items:center;min-height:56px;align-self:stretch}
+.pgFlow button span:last-child{background:#dff7ef;color:#194f45}
+.pgFlow b{display:block;color:#6547ac;font-size:.82rem}
+.pgFlow svg{display:block;width:100%;height:12px;margin-top:4px}
+.pgFlow button:hover span{box-shadow:inset 0 0 0 2px var(--violet)}
+.pgFlow button span.pgSpan{grid-column:2/-1;justify-content:start;text-align:left;background:#f1edfc;color:#412683}
+@media(min-width:861px){.vxPage .vxLeft #vxForm{padding:20px}.vxPage .vxLeft #vxInput{height:184px}.vxAssist{margin-top:10px}}
+@media(max-width:1110px) and (min-width:861px), (max-width:640px){
+ .scSwitch{grid-template-columns:1fr 1fr}
+ .scFields{grid-template-columns:1fr}
+ .scNode{width:19%;min-width:62px}
+ .scNode strong{font-size:.85rem}
+ .scNode small{font-size:.69rem}
+ .scTag{font-size:.72rem;top:50%}
+ .pgFlow button{font-size:.84rem;gap:5px}
+ .pgFlow button span{padding:9px 6px}
+}
+@media(max-width:520px){
+ .pgStory .vxLine .cap{max-width:58%}
+ .scBoard{padding:8px;margin:12px -5px}
+ .scScene{margin:15px 3% 3px;height:216px}
+ .scNode{width:23%;border-radius:10px;min-width:54px;padding:7px 1px}
+ .scNode .vxArt{width:40px}
+ .scNode small{font-size:.6rem;letter-spacing:-.03em}
+ .scNode strong{font-size:.8rem}
+ .scSwitch button{font-size:.78rem;padding:5px 2px}
+ .scCaption,.scTry{padding:13px}
+ .scCaption p,.scTry p,.pgPart p{font-size:.95rem}
+ .pgPart{padding:0 12px}.pgPart>summary{font-size:.94rem;gap:8px}
+ .pgFlow button{grid-template-columns:21px 1fr .75fr 1fr;font-size:.78rem}
+ .pgFlow i{font-size:.72rem;width:20px;height:23px}
+ .pgFlow b{font-size:.74rem}
+ .scTag{font-size:.67rem}
+}
+@media(max-width:370px){.scNode small{display:none}.scNode strong{font-size:.76rem}.scTag{font-size:.6rem}.scSwitch button{font-size:.74rem}.scScene{height:198px}.scNode .vxArt{width:35px}}
+
+.scWords{margin:0 0 15px;padding:4px 0}
+.scWords dl{padding:16px;border:1px solid var(--line);border-radius:14px}
+.scWords dt{font-weight:650;font-size:.95rem}
+.scWords dd{color:var(--muted);font-size:.94rem;margin:3px 0 14px}
+.scWords dd:last-child{margin-bottom:0}

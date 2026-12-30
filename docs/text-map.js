@@ -97,5 +97,5 @@ const TextMap=(()=>{
   }).filter(Boolean).sort((a,b)=>a.at-b.at||a.i-b.i)
   return {lines,matches}
  }
- return {choices,make,clip,termsIn}
+ return {choices,make,clip,termsIn,simplify:easy}
 })()
