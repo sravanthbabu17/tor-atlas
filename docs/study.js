@@ -92,12 +92,14 @@ const Study=(()=>{
  async function local(p,question,ask,excerpt,signal,status){
   if(!excerpt.trim())throw Error('Paste the abstract or a section in the excerpt box first.')
   if(excerpt.length>10000)throw Error('Select one section of up to 10,000 characters for the browser model.')
+  return generate(prompt(p,question,ask,excerpt,true),signal,status)
+ }
+ async function generate(text,signal,status){
   const session=await LanguageModel.create({...options,signal,monitor(m){
    m.addEventListener('downloadprogress',e=>status('Downloading the browser model · '+Math.round(e.loaded*100)+'%'))
   }})
   try{
    status('Reading your excerpt on this device…')
-   const text=prompt(p,question,ask,excerpt,true)
    if(session.measureInputUsage&&(await session.measureInputUsage(text))+650>session.inputQuota)throw Error('This excerpt is too long for the browser model. Try a shorter passage.')
    return await session.prompt(text,{signal})
   }finally{session.destroy()}
@@ -112,5 +114,5 @@ const Study=(()=>{
    section('Finding to check',g.finding)+section('Where to look',g.locator)+section('What this leaves open',g.limit)+section(key?'Memory example':'Comparison to explore',g.idea)+
    (key?'<p><a href="'+pGuideLink(key)+'">View the original guide in Tor Atlas ↗</a></p>':'')
  }
- return {extract,archive,match,fromAtlas,normalize,parse,cards,prompt,availability,local,guide}
+ return {extract,archive,match,fromAtlas,normalize,parse,cards,prompt,availability,local,generate,guide}
 })()

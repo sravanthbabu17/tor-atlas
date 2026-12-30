@@ -1,0 +1,125 @@
+.vxBanner{display:flex;align-items:center;gap:17px;border-radius:17px;border:1px solid #bee6dc;background:#effbf7;padding:15px 23px;margin:0 0 21px;color:#164e48}
+.vxBanner:hover{background:#e5f8f2;text-decoration:none;color:#164e48;border-color:#68b8a6}
+.vxBanner b{font-size:1.13rem;letter-spacing:-.02em}
+.vxBanner i{margin-left:auto;font-style:normal;font-size:1.65rem;line-height:1}
+.vxBanner small{color:#355e5a;font-weight:450;font-size:.95rem}
+.vxArt{width:93px;display:block;flex:none}
+.vxBanner .vxArt{width:54px;transform:rotate(-8deg)}
+#frame.vxFrame main{margin:0 auto;width:100%;max-width:1180px;padding:clamp(26px,3vw,45px) 0 72px}
+body:has(.vxFrame) .top{max-width:1320px}
+.vxBack{margin:0 0 14px}
+.vxPage{overflow-wrap:anywhere}
+.vxPage h1{font-size:clamp(2rem,4vw,2.7rem);margin:7px 0}
+.vxPage .lead{margin:5px 0 24px;font-size:1.08rem}
+.vxLayout{display:grid;grid-template-columns:minmax(305px,33%) minmax(0,1fr);align-items:start;gap:clamp(20px,2.6vw,36px)}
+.vxLeft,.vxRight{min-width:0}
+.vxRight{scroll-margin:16px}
+.vxRight:focus{outline:none}
+.vxBox,.vxAssist,.vxReady{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2vw,26px);box-shadow:0 6px 25px #21144806}
+.vxBox{background:white}
+#vxForm{background:#f8f6ff;border-color:#e4dcf8}
+.vxLine,.vxChoose{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vxLine small{font-size:.8rem}
+.vxPage textarea,.vxChoose select{margin:10px 0 4px;display:block;border:1px solid #d5cfe5;border-radius:12px;padding:13px;width:100%;resize:vertical;min-height:80px;color:var(--ink);font:inherit;background:#fff;line-height:1.5}
+.vxPage textarea::placeholder{color:#716b87}
+.vxPage label{font-weight:650}
+.vxClear{font-size:.89rem;color:var(--violet);padding:4px 0}
+.vxClear:disabled{color:#746e86;cursor:default;font-weight:500}
+.vxRun{margin:16px 0 0;width:100%;min-height:46px}
+.vxSamples{margin-top:19px}
+.vxSamples small{margin-bottom:5px;color:var(--muted);font-weight:600}
+.vxSamples button{font-size:.86rem;color:#5734b2;padding:6px 11px;border:1px solid #ded5f5;border-radius:20px;margin:4px 5px 2px 0;background:white;min-height:35px}
+.vxSamples button:hover{background:var(--light);border-color:#b699ff}
+.vxSafe{display:flex;gap:8px;font-size:.82rem;margin:14px 8px 20px}
+.vxSafe svg{width:17px;color:var(--teal)}
+.vxAssist{padding:18px 20px;font-size:.93rem}
+.vxAssist small{margin:8px 0}
+.vxAssist h3{font-size:1.03rem}
+.vxAssist p{font-size:.89rem;margin-bottom:8px}
+.vxAssist button{font-size:.86rem;padding:9px 13px}
+.vxAssist textarea{font-size:1rem}
+.vxAssist .wsLine{margin:12px 0}
+.vxPage summary{cursor:pointer;color:var(--violet);font-weight:600;font-size:.93rem}
+.vxAssist details{margin-top:12px}
+#vxError:not(:empty),#vxInvalid:not(:empty){margin-top:10px;color:#9c253b}
+.vxReady{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 20px;border-style:dashed;background:#fdfcff}
+.vxReady p{max-width:370px}
+.vxReady .vxArt{margin-bottom:15px}
+.vxStory{padding-top:17px}
+.vxStory .cap{color:var(--teal);font-size:.74rem;letter-spacing:.085em}
+.vxStory .wsSmall{font-size:.88rem}
+.vxChoose{margin:8px 0 12px;flex-wrap:nowrap}
+.vxChoose label{font-size:.87rem;color:var(--muted)}
+.vxChoose select{min-width:0;width:100%;min-height:0;font-size:.935rem;margin:0;padding:7px;background-color:var(--paper)}
+.vxStory h2{margin-top:12px;font-size:clamp(1.48rem,2.3vw,1.95rem)}
+.vxSimple{font-size:1.14rem;color:#403954;line-height:1.48;margin-bottom:17px;white-space:pre-wrap}
+.vxFlip{display:inline-flex;gap:3px;padding:4px;border-radius:12px;background:var(--soft);max-width:100%}
+.vxFlip button{font-size:.89rem;padding:7px 14px;color:var(--muted);border-radius:9px}
+.vxFlip button[aria-pressed=true]{color:#5d2ac6;background:white;box-shadow:0 1px 5px #48328022}
+#vxPictures{margin:15px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr) 24px) minmax(0,1fr);align-items:stretch}
+.vxStep{--tile:#fff2cf;display:flex;position:relative;align-items:center;flex-direction:column;padding:17px 11px 15px;border-radius:18px;background:var(--tile);gap:10px;text-align:center;font-weight:650;line-height:1.35}
+.vxStep:nth-child(3){--tile:#ece6ff}
+.vxStep:nth-child(5){--tile:#dff7ef}
+.vxArrow{color:#75688a;font-size:1.27rem;font-weight:600;align-self:center;text-align:center}
+.vxNum{position:absolute;top:10px;left:10px;background:#ffffffdf;color:#453759;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;font-size:.82rem}
+.vxHundred{display:grid;width:79px;height:79px;grid-template-columns:repeat(10,1fr);gap:2px}
+.vxHundred i,.vxHundred b{border-radius:2px;background:#c7bae7}
+.vxHundred i{background:#5626be}
+.vxFlip button:last-child[aria-pressed=true]{color:var(--teal)}
+.vxStory:has(.vxFlip button:last-child[aria-pressed=true]) .vxLabel{font-weight:500;font-size:.94rem;line-height:1.45}
+.vxExample{background:#f8f6fe;display:flex;align-items:flex-start;gap:10px;padding:17px 19px;border-radius:15px}
+.vxExample b,.vxExample svg{color:#6235bc}
+.vxExample svg{margin-top:2px}
+.vxExample p,.vxTest p{margin:3px 0 0;line-height:1.52;color:#3b374d}
+.vxTest{border-bottom:1px solid var(--line);padding:17px 0;margin-bottom:14px}
+.vxTest summary{color:var(--teal)}
+.vxTest strong{display:block;color:var(--ink);margin-top:2px;font-size:1rem}
+.vxTest p{padding:10px 14px;background:#effbf7;border-radius:10px}
+.vxSource{font-size:.95rem;margin-top:8px}
+.vxSource>p{margin:9px 0;white-space:pre-wrap}
+#vxManual{width:100%;font:inherit}
+@media(max-width:1050px){.vxStep{font-size:.94rem}.vxStep .vxArt{width:79px}.vxNum{top:6px;left:6px;width:20px;height:20px}}
+@media(max-width:860px){
+ .vxLayout,.vxLeft{display:contents}
+ .vxPage{display:flex;flex-direction:column}
+ .vxPage .lead{margin-bottom:16px;font-size:1rem}
+ .vxRight{order:1}
+ #vxAssist{order:2;margin-top:16px}
+ #vxInput{height:115px}
+ .vxSamples{margin-top:12px}
+ .vxSamples small{display:inline-block;margin-right:8px}
+ .vxSafe{margin:12px 4px 17px}
+ .vxBanner{padding:13px 15px;gap:12px}
+ .vxBanner small{font-size:.89rem}
+}
+@media(max-width:700px){body:has(.vxFrame) .top nav{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;height:50px}
+ body:has(.vxFrame) .top nav a{justify-content:center;white-space:normal;text-align:center;line-height:1.2;font-size:.89rem}
+ .vxBox{padding:16px;border-radius:18px}
+ .vxFlip button{font-size:.84rem;padding:7px 10px}
+ .vxStory .cap{font-size:.69rem}
+ .vxSimple{font-size:1.04rem}
+ .vxSamples button{padding:6px 9px;margin-right:4px;font-size:.81rem}
+ .vxBanner .vxArt{width:45px}
+ .vxExample{padding:13px}
+ .vxPage select{font-size:1rem}
+}
+@media(max-width:570px){
+ #vxPictures{display:flex;flex-direction:column;margin:12px 0 16px}
+ .vxStep{flex-direction:row;text-align:left;gap:14px;min-height:84px;padding:9px 13px 9px 22px}
+ .vxStep .vxArt{width:71px}
+ .vxNum{left:5px;top:5px;font-size:.72rem}
+ .vxArrow{transform:rotate(90deg);height:19px;line-height:19px}
+ .vxHundred{width:67px;height:67px;flex:none;gap:1px}
+ .vxStep .vxLabel{min-width:0}
+ .vxPage .vxBack{align-self:flex-start}
+ .vxStory .wsSmall{font-size:.81rem}
+ .vxBanner i{display:none}
+}
+@media(max-width:365px){.vxStory .vxLine{gap:0}.vxFlip button{font-size:.8rem;padding:6px 7px}.vxStory .wsSmall svg{display:none}.vxStep{gap:9px}.vxStep .vxArt{width:57px}.vxBanner{padding:12px}.vxPage .vxLine small{font-size:.71rem}}
+.vxChoose label{flex:none}
+.vxChoose select{appearance:auto;padding:8px 10px}
+.vxPage summary:after{content:'+';margin-left:auto;font-size:1.28rem;font-weight:450;line-height:1}
+.vxPage details[open]>summary:after{content:'−'}
+.vxTest summary{display:grid;grid-template-columns:1fr auto;gap:1px 12px}
+.vxTest summary:after{grid-column:2;grid-row:1/3}
+.vxTest summary strong{grid-column:1}

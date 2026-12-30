@@ -60,6 +60,12 @@ function markLesson(next=false){
 function render(){
  if(el('modal').open)el('modal').close()
  let [t,i]=location.hash.slice(1).split('/')
+ if(screenPage==='visual')Visual.leave()
+ if(t==='visual'){
+  screenPage='visual'
+  Visual.mount()
+  return
+ }
  const projectPage=!t||t==='projects'||t==='project'
  el('frame').className=projectPage?(t==='project'?'personal':'lobby'):''
  el('rail').hidden=projectPage
@@ -98,6 +104,7 @@ function readLabel(id){return data.read.includes(id)?icon('done')+'Original read
 function toggleRead(id){data.read=data.read.includes(id)?data.read.filter(k=>k!==id):[...data.read,id];save();el('read').innerHTML=readLabel(id);if(item==='papers')listPapers();if(el('pRead'))el('pRead').innerHTML=readLabel(id)}
 function inputNote(id,prompt){return `<div class="notebox"><label for="n-${id}">${prompt}</label><textarea rows="4" id="n-${id}" oninput="data.notes['${id}']=this.value;save()" placeholder="In my own words…">${esc(data.notes[id])}</textarea><small>${safeStorage?'Saved in this browser. Export from My notes.':'Storage unavailable. Export before closing.'}</small></div>`}
 function openIndex(which='all'){
+ if(screenPage==='visual')return el('vxInput').focus()
  if(screenPage==='project'||screenPage==='projects')return Projects.search()
  panel(which==='all'?'Search Tor Atlas':'Glossary',`<input type="search" id="query" aria-label="Search" placeholder="${which==='all'?'Search lessons, terms or studies…':'Find a term…'}" oninput="lookup('${which}')"><div id="results"></div>`)
  lookup(which);el('query').focus()
