@@ -83,12 +83,13 @@ const reviewWorkbook=(()=>{
   sheets.forEach((s,i)=>sheet(s,files,i+1))
   return zip(files)
  }
- function build(ids,privateData=false){
+ function build(ids,privateData=false,project=null){
+  const records=project?.records||paperDB, review=project||data
   if(!ids.length)throw Error('Choose a record first')
   const rows=[],evidence=[],notes=[],guideRows=[],seen=new Set(),counts=statuses.map(()=>0)
   let missingReason=0,missingId=0
   for(const id of ids){
-   const s=paperDB[id],d=data.decisions[id]||{},status=Math.max(0,getStatus(id)),line=rows.length+4
+   const s=records[id],d=review.decisions[id]||{},status=Math.max(0,statuses.indexOf(d.stage)),line=rows.length+4
    const study=(d.study||'').trim(),key=study.toUpperCase(),reason=(d.reason||'').trim()
    counts[status]++
    const unique=status===8&&!!study&&!seen.has(key)
@@ -97,13 +98,13 @@ const reviewWorkbook=(()=>{
    const noReason=needsReason.includes(status)&&!reason
    if(noReason)missingReason++
    const url=s.url||'https://scholar.google.com/scholar?q='+encodeURIComponent(s.title)
-   const year=s.year||'Living page'
+   const year=s.year||(project?'':'Living page')
    const first=`IF(AND(C${line}="Included",D${line}<>""),IF(SUMPRODUCT(--(D$4:D${line}=D${line}),--(C$4:C${line}="Included"))=1,1,0),0)`
    const missing=`IF(AND(OR(${needsReason.map(i=>'C'+line+'="'+statuses[i]+'"').join(',')}),LEN(TRIM(E${line}))=0),1,0)`
-   rows.push([id,s.title,custom(statuses[status],7),custom(study,7),custom(reason,7),custom(origins[0],7),s.kind,s.authors,year,s.venue,pLocation(s),link(s.url?'Open original':'Find citation',url),s.url||'Verify original',s.question?(data.read.includes(id)?'Yes':'No'):'Unverified',formula(first,+unique,8),formula(missing,+noReason,8)])
-   evidence.push([id,s.short,s.topic,s.design||'Verify original',s.question||'Citation only',s.result||'',s.caution||'Verify all metadata and retrieve the source before assessment.',s.where||pLocation(s),custom('',7),custom('',7)])
-   guideRows.push([id,s.title,s.base.map(k=>sources[k].short).join(' • '),s.concept||'',s.method||'',s.example||'',s.challenge||'',s.question?link('Open guide','https://sravanthbabu17.github.io/tor-atlas/'+pGuideLink(id)):'Index only'])
-   if(privateData&&data.notes[id])notes.push([id,s.title,data.notes[id]])
+   rows.push([id,s.title,custom(statuses[status],7),custom(study,7),custom(reason,7),custom(origins[0],7),s.kind,s.authors,year,s.venue,project?project.name:pLocation(s),project&&!s.url?'Local record':link(s.url?'Open original':'Find citation',url),s.url||'Verify original',project||s.question?(review.read.includes(id)?'Yes':'No'):'Unverified',formula(first,+unique,8),formula(missing,+noReason,8)])
+   evidence.push([id,s.short,s.topic,s.design||'Verify original',s.question||'Citation only',s.result||'',s.caution||'Verify all metadata and retrieve the source before assessment.',s.where||(project?'':pLocation(s)),custom(s.locator||'',7),custom(privateData?s.assessment||'':'',7)])
+   guideRows.push([id,s.title,s.base.map(k=>sources[k].short).join(' • '),s.concept||'',s.method||'',s.example||'',s.challenge||'',project?s.origin:s.question?link('Open guide','https://sravanthbabu17.github.io/tor-atlas/'+pGuideLink(id)):'Index only'])
+   if(privateData&&review.notes[id])notes.push([id,s.title,review.notes[id]])
   }
   const end=rows.length+3,range=l=>'Screening!'+l+'4:'+l+end
   const flow=[]
@@ -132,11 +133,11 @@ const reviewWorkbook=(()=>{
   for(const type of origins)flow.push([custom('Discovery route',5),type,formula('COUNTIF('+range('F')+',"'+type+'")',type===origins[0]?ids.length:0),'All exported rows by actual discovery route. Set this manually in Screening column F.'])
   flow.push([custom('Guidance',5),link('PRISMA 2020 flow diagrams',sources.prisma.url),'','Adapt the official template for the review type. This is a working tracker, not a completed systematic review.'])
   const sheets=[
-   {name:'Flow',title:'Tor Atlas   /   PRISMA 2020 screening flow',sub:'Selected records only. Use Screening columns C–F to edit decisions, study IDs, reasons and discovery routes. Counts update in Excel. Pending decisions are shown separately.',widths:[23,34,14,68],labels:['Phase','Measure','Count','How to read it'],rows:flow,filter:false,h:43},
-   {name:'Screening',title:'01   /   Screening decisions',sub:'Edit the gold cells. Use the dropdowns in C and F. Group related reports under one study ID in D. Record exclusion reasons in E. The survey locator does not determine your discovery route.',widths:[18,49,32,21,38,21,21,42,16,30,27,22,44,16,14,14],labels:['Record ID','Title','Decision','Study ID','Reason / comment','Discovery route','Source type','Authors / organization','Year','Venue / source','Survey locator','Link','Source URL','Read flag','Study count','Reason due'],rows,validations:[['C',statuses],['F',origins]],h:96},
+   {name:'Flow',title:(project?.name||'Tor Atlas')+'   /   PRISMA 2020 screening flow',sub:'Selected records only. Use Screening columns C–F to edit decisions, study IDs, reasons and discovery routes. Counts update in Excel. Pending decisions are shown separately.',widths:[23,34,14,68],labels:['Phase','Measure','Count','How to read it'],rows:flow,filter:false,h:43},
+   {name:'Screening',title:'01   /   Screening decisions',sub:'Edit the gold cells. Use the dropdowns in C and F. Group related reports under one study ID in D. Record exclusion reasons in E. The survey locator does not determine your discovery route.',widths:[18,49,32,21,38,21,21,42,16,30,27,22,44,16,14,14],labels:['Record ID','Title','Decision','Study ID','Reason / comment','Discovery route','Source type','Authors / organization','Year','Venue / source',project?'Project':'Survey locator','Link','Source URL','Read flag','Study count','Reason due'],rows,validations:[['C',statuses],['F',origins]],h:96},
    {name:'Evidence',title:'02   /   Evidence extraction',sub:'Guide notes are reading aids. Check the original before citing. Add your own page or figure locator and assessment in the gold cells.',widths:[18,26,21,29,43,59,57,51,25,42],labels:['Record ID','Short label','Topic','Evidence type','Question','Finding to verify','Limitation','Where to read','Page / figure','My assessment'],rows:evidence,h:138},
-   {name:'Reading',title:'03   /   Reading guide',sub:'Follow prerequisite readings, check the source and answer the oral question without looking. Illustrative examples are separate from measurements.',widths:[18,44,27,57,64,56,48,20],labels:['Record ID','Title','Prerequisites','Background','Method and sections','Memory example','Viva question','Tor Atlas'],rows:guideRows,h:190},
-   {name:'Search log',title:'04   /   Search history',sub:(privateData?'Includes your saved searches. ':'Private log omitted. ')+'Log each real search separately. Overlapping searches can produce duplicate records. Counts here do not automatically populate the flow.',widths:[20,31,52,15,16,55],labels:['Search date','Database / source','Exact query / method','Hits','Retained','Selection and duplicate notes'],rows:privateData&&data.log.length?data.log.map(a=>[a.date,a.venue,a.q,+a.found,+a.kept,a.why]):[['','','','','','']],h:90}
+   {name:'Reading',title:'03   /   Reading guide',sub:'Follow prerequisite readings, check the source and answer the oral question without looking. Illustrative examples are separate from measurements.',widths:[18,44,27,57,64,56,48,20],labels:['Record ID','Title','Prerequisites','Background','Method and sections','Memory example','Viva question',project?'Guide source':'Tor Atlas'],rows:guideRows,h:190},
+   {name:'Search log',title:'04   /   Search history',sub:(privateData?'Includes your saved searches. ':'Private log omitted. ')+'Log each real search separately. Overlapping searches can produce duplicate records. Counts here do not automatically populate the flow.',widths:[20,31,52,15,16,55],labels:['Search date','Database / source','Exact query / method','Hits','Retained','Selection and duplicate notes'],rows:privateData&&review.log.length?review.log.map(a=>[a.date,a.venue,a.q,+a.found,+a.kept,a.why]):[['','','','','','']],h:90}
   ]
   if(notes.length)sheets.push({name:'Notes',title:'05   /   Personal reading notes',sub:'Private notes for selected guides. Keep this copy private.',widths:[18,46,87],labels:['Record ID','Source','My notes'],rows:notes,h:125})
   return pack(sheets)

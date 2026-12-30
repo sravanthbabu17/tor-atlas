@@ -37,7 +37,7 @@ function renderRail(){
  el('searchBtn').innerHTML=icon('search')+'<span>Search</span><kbd>/</kbd>'
  let pill=`<section class="progress"><div><strong>Study progress</strong><span>${prog} / ${lessons.length}</span></div><progress aria-label="Lessons completed" value="${prog}" max="${lessons.length}"></progress></section>`
  let links=learn?lessons.map(([short],i)=>`<a href="#learn/${i}" class="lessonLink ${i===item?'current':''} ${data.done.includes(i)?'done':''}" ${item===i?'aria-current="step"':''}><span>${data.done.includes(i)?icon('check'):i+1}</span>${short}</a>`).join(''):sideItems[screenPage].map(([key,ic])=>`<a href="#${screenPage}/${key}" class="${item===key?'current':''}">${icon(ic)}${labels[key]}</a>`).join('')
- el('rail').innerHTML=`<div class="railWrap">${pill}<button class="mobileNav" onclick="this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',this.parentNode.classList.contains('open'))" aria-expanded="false">${icon('list')}${learn?'Study path':labels[item]}${icon('down')}</button><div class="railNav"><div class="cap">${learn?'Study path':tabDefs.find(t=>t[0]===screenPage)[2]}</div><div class="sideLinks ${learn?'line':''}">${links}</div><div class="resources"><div class="cap">Resources</div><button onclick="quickGuide()">${icon('key')}How to use</button><button onclick="openIndex('glossary')">${icon('gloss')}Glossary</button>${screenPage!=='evidence'?'<a href="#evidence/papers">'+icon('library')+'Reading list</a>':''}${screenPage!=='survey'?'<a href="#survey/notes">'+icon('notes')+'My notes</a>':''}</div></div></div>`
+ el('rail').innerHTML=`<div class="railWrap">${Projects.builtinBar()}${pill}<button class="mobileNav" onclick="this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',this.parentNode.classList.contains('open'))" aria-expanded="false">${icon('list')}${learn?'Study path':labels[item]}${icon('down')}</button><div class="railNav"><div class="cap">${learn?'Study path':tabDefs.find(t=>t[0]===screenPage)[2]}</div><div class="sideLinks ${learn?'line':''}">${links}</div><div class="resources"><div class="cap">Resources</div><button onclick="quickGuide()">${icon('key')}How to use</button><button onclick="openIndex('glossary')">${icon('gloss')}Glossary</button>${screenPage!=='evidence'?'<a href="#evidence/papers">'+icon('library')+'Reading list</a>':''}${screenPage!=='survey'?'<a href="#survey/notes">'+icon('notes')+'My notes</a>':''}</div></div></div>`
 }
 function pageTitle(k,title,sub,extra=''){return `<div class="topline"><span class="cap purple">${k}</span>${extra}</div><h1>${title}</h1><p class="lead">${sub}</p>`}
 function markLabel(){let d=data.done.includes(item);return icon(d?'done':'circle')+(d?'Completed':'Mark complete')}
@@ -60,6 +60,15 @@ function markLesson(next=false){
 function render(){
  if(el('modal').open)el('modal').close()
  let [t,i]=location.hash.slice(1).split('/')
+ const projectPage=!t||t==='projects'||t==='project'
+ el('frame').className=projectPage?(t==='project'?'personal':'lobby'):''
+ el('rail').hidden=projectPage
+ el('searchBtn').hidden=projectPage
+ if(projectPage){
+  screenPage=t==='project'?'project':'projects'
+  Projects.route()
+  return
+ }
  screenPage=tabDefs.some(q=>q[0]===t)?t:'learn'
  let learn=screenPage==='learn'
  item=learn?(lessons[Number(i)]?Number(i):data.last):(sideItems[screenPage].some(q=>q[0]===i)?i:sideItems[screenPage][0][0])
@@ -89,6 +98,7 @@ function readLabel(id){return data.read.includes(id)?icon('done')+'Original read
 function toggleRead(id){data.read=data.read.includes(id)?data.read.filter(k=>k!==id):[...data.read,id];save();el('read').innerHTML=readLabel(id);if(item==='papers')listPapers();if(el('pRead'))el('pRead').innerHTML=readLabel(id)}
 function inputNote(id,prompt){return `<div class="notebox"><label for="n-${id}">${prompt}</label><textarea rows="4" id="n-${id}" oninput="data.notes['${id}']=this.value;save()" placeholder="In my own words…">${esc(data.notes[id])}</textarea><small>${safeStorage?'Saved in this browser. Export from My notes.':'Storage unavailable. Export before closing.'}</small></div>`}
 function openIndex(which='all'){
+ if(screenPage==='project'||screenPage==='projects')return Projects.search()
  panel(which==='all'?'Search Tor Atlas':'Glossary',`<input type="search" id="query" aria-label="Search" placeholder="${which==='all'?'Search lessons, terms or studies…':'Find a term…'}" oninput="lookup('${which}')"><div id="results"></div>`)
  lookup(which);el('query').focus()
 }
@@ -103,7 +113,7 @@ function lookup(which){
 el('modal').addEventListener('click',e=>{if(e.target===el('modal')&&e.clientX!==0){let a=e.target.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)e.target.close()}})
 addEventListener('keydown',e=>{if(e.key==='/'&&!el('modal').open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openIndex()}})
 addEventListener('hashchange',render)
-document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash&&a.origin===location.origin)document.querySelector('.railWrap').classList.remove('open')})
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash&&a.origin===location.origin)document.querySelector('.railWrap')?.classList.remove('open')})
 render()
 
 function quickGuide(){
