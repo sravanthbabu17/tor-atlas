@@ -30,6 +30,8 @@ const Visual=(()=>{
   work=null
  }
  function mount(){
+  const returning=AtlasAI.takeReturn()
+  if(returning?.source)pending=returning.source
   mode='checking'
   document.title='Visual explainer · Tor Atlas'
   el('frame').className='vxFrame'
@@ -64,7 +66,15 @@ const Visual=(()=>{
   pending=''
   change()
   if(resume){work=resume;show();assist()}
-  else if(imported)run(false,false)
+  else if(imported)run(!!returning,false)
+  if(returning){
+   if(!el('pgCloud'))el('vxError').textContent=returning.message||'Sign-in expired. Start again with your passage.'
+   else{
+    goAI()
+    if(returning.message)el('pgStatus').textContent=returning.message
+    else cloud('return',returning)
+   }
+  }
   Study.availability().then(v=>{
    if(el('vxInput')!==area)return
    mode=v;modelState()
@@ -89,6 +99,9 @@ const Visual=(()=>{
   }
   cancel()
   if(!demo)area.scrollTop=0
+  if(!demo&&work&&!work.demo&&work.source===source&&completed()){
+   work.key='generated';show();modelState();if(move)focusResult();return
+  }
   const {lines,matches}=TextMap.choices(Passage.clean(source))
   const local=Passage.local(source,lines)
   const parts=Passage.limit(local.parts.map(p=>p.text))
@@ -119,7 +132,7 @@ const Visual=(()=>{
   if(work.demo)return ''
   const opt=(id,name)=>`<option value="${id}" ${key===id?'selected':''}>${esc(name)}</option>`
   return `<div class="vxChoose"><label for="vxPick">Explore</label><select id="vxPick">
-   ${work.generated?opt('generated','AI · Full passage'):''}
+   ${work.generated?opt('generated',work.generated.parts.length<work.parts.length?'AI · First '+work.generated.parts.length+' parts':'AI · Full passage'):''}
    ${opt('whole',work.local.snow?'Snowflake connection · Full passage':'Full passage · Local map')}
    ${custom?opt('ai','Picture story · '+custom.kind):''}
    ${matches.length?`<optgroup label="Picture stories">${matches.map(({story},i)=>opt('c'+i,story.title)).join('')}</optgroup>`:''}
@@ -149,6 +162,7 @@ const Visual=(()=>{
    <div class="vxLine"><span class="cap">${work.demo?'Preview · Snowflake':esc(item.kind)}</span>
     <button id="vxCopy" class="wsSmall">${icon('notes')} Copy notes</button></div>
    ${choose()}
+   ${item.ai&&item.parts.length<work.parts.length?`<p class="pgProgress">Overview of the passage · ${item.parts.length} of ${work.parts.length} detailed explanations ready. <button id="pgGo" class="wsSmall">View progress</button></p>`:''}
    ${!work.demo&&!item.ai?'<button id="pgGo" class="wsSmall">Explain with AI →</button>':''}
    ${Passage.render(item,work.source)}
    </section>`
@@ -212,11 +226,16 @@ const Visual=(()=>{
    <h3>Explain with AI</h3>
    <p>Get a custom diagram and a worked example. Read a simple explanation for ${work.parts.length===1?'this passage':'each of the '+work.parts.length+' parts'}.</p>
    <div class="pgCloudBox"><b>OpenRouter · Free models</b>
-    <small>Sign in using a new tab. Check the limit and expiry before approving. This page asks for one hour and a $0.01 key limit. Only free models are requested.</small>
+    <small id="pgIntro">Sign in using a new tab. Check the limit and expiry before approving. This page asks for one hour and a $0.01 key limit. Only free models are requested.</small>
+    <small id="pgPlan"></small>
     <button id="pgCloud" class="primary" type="button">Connect OpenRouter</button>
     <button id="pgStop" class="wsSmall" hidden>Cancel</button>
     <small id="pgStatus" role="status"></small>
-    <small>Only <b>Send passage & explain</b> sends the pasted text to OpenRouter and a model provider. Check their <a href="https://openrouter.ai/docs/guides/privacy/data-collection" rel="noopener noreferrer" target="_blank">data policies ↗</a>. Don’t send private material.</small>
+    <details id="pgAlternate"><summary>Trouble with the new tab?</summary>
+     <p>As an alternative, this tab can temporarily keep your passage and sign-in details in session storage while you sign in. They’re cleared on return. A reload will lose any earlier results.</p>
+     <button id="pgSame" type="button" class="outline">Sign in here instead</button>
+    </details>
+    <small>Sending or resuming shares text with OpenRouter and its model providers. Sign-in alone sends no text. Check their <a href="https://openrouter.ai/docs/guides/privacy/data-collection" rel="noopener noreferrer" target="_blank">data policies ↗</a>. Don’t send private material.</small>
     <button id="pgEnd" class="wsSmall" hidden>Disconnect</button>
     <details><summary>About this connection</summary><p>Sign-in issues an app key. Atlas keeps it in memory only. Disconnecting or reloading forgets it on this page. You can also <a href="https://openrouter.ai/settings/keys" rel="noopener noreferrer" target="_blank">revoke it at OpenRouter ↗</a>. No key is needed for local maps or the ChatGPT copy option.</p></details>
    </div>
@@ -234,8 +253,9 @@ const Visual=(()=>{
   if(work.demo)return
   el('vxGenerate').onclick=generate
   cloudState()
-  el('pgCloud').onclick=cloud
-  el('pgStop').onclick=()=>{cancel();modelState();el('pgStatus').textContent='Stopped. A request already sent cannot be recalled.'}
+  el('pgCloud').onclick=()=>cloud(el('pgCloud').dataset.action)
+  el('pgSame').onclick=()=>cloud('same')
+  el('pgStop').onclick=()=>{cancel();modelState();el('pgStatus').textContent='Stopped. '+(completed()?'Completed parts are still available here. ':'')+'A request already sent cannot be recalled.'}
   el('pgEnd').onclick=()=>{cancel();AtlasAI.forget();cloudState();el('pgStatus').textContent='Disconnected on this page.'}
   el('vxPrompt').value=Passage.prompt(work.parts)
   el('vxRequest').onclick=async()=>{
@@ -254,7 +274,7 @@ const Visual=(()=>{
  function modelState(){
   const button=el('vxGenerate'),msg=el('vxState')
   if(!button)return
-  button.disabled=false
+  button.disabled=!!job
   button.hidden=!['available','downloadable','downloading'].includes(mode)
   button.textContent=mode==='available'?'Explain on this device':'Download model & explain'
   msg.textContent=mode==='checking'?'Checking this browser…':button.hidden?
@@ -270,27 +290,54 @@ const Visual=(()=>{
  function received(guide){
   work.auto=false;work.generated=guide;work.real=false;work.key='generated';show()
  }
+ function completed(){return work?.batches?.reduce((n,g)=>n+g.parts.length,0)||0}
  function cloudState(){
-  if(!el('pgCloud'))return
-  const ready=AtlasAI.ready()
-  el('pgCloud').textContent=ready?'Send passage & explain':'Connect OpenRouter'
-  el('pgCloud').disabled=!!job;el('pgStop').hidden=!job;el('pgEnd').hidden=!ready||!!job
+  if(!el('pgCloud')||!work)return
+  const ready=AtlasAI.ready(),sent=completed(),total=work.parts.length,partial=sent>0&&sent<total
+  const remaining=Math.ceil((total-(partial?sent:0))/AtlasAI.batchSize)
+  const button=el('pgCloud')
+  button.dataset.action=ready?'send':'login'
+  button.textContent=!ready?'Connect OpenRouter':partial?'Resume from part '+(sent+1):'Send passage & explain'
+  button.disabled=!!job
+  el('pgStop').hidden=!job
+  el('pgEnd').hidden=!ready||!!job
+  el('pgIntro').hidden=ready
+  el('pgAlternate').hidden=ready||!!job
+  el('pgPlan').textContent=partial?
+   sent+' of '+total+' parts ready in this tab. '+remaining+' more free request'+(remaining===1?'':'s')+' to finish.':
+   remaining>1?'The first request reads the whole passage for context. Details come in '+remaining+' free requests, up to three parts each. You can pause and resume here.':
+   'One free request. You can cancel while it runs.'
  }
- async function cloud(){
+ async function batches(signal,report){
+  const w=work,total=w.parts.length,size=AtlasAI.batchSize
+  if(!w.batches||completed()===total)w.batches=[]
+  for(let i=completed();i<total;i+=size){
+   if(signal.aborted||w!==work)return
+   const end=Math.min(i+size,total)
+   const label=(end===i+1?'Part '+end:'Parts '+(i+1)+'–'+end)+' of '+total+' · '
+   const guide=await AtlasAI.explain(w.parts.slice(i,end),signal,t=>report(label+t),i===0?w.parts.slice(end):[])
+   if(signal.aborted||w!==work)return
+   w.batches.push(guide)
+   const parts=w.batches.flatMap(g=>g.parts)
+   const kind=w.batches.length===1?guide.kind:'OpenRouter · Free models'
+   received({...w.batches[0],parts,kind})
+  }
+  report('Ready. Check the notes against your passage.')
+  focusResult()
+ }
+ async function cloud(action,returning){
   if(!work||job)return
   work.auto=false
   const c=job=new AbortController(),msg=el('pgStatus'),btn=el('vxGenerate')
   const report=t=>{if(!c.signal.aborted)msg.textContent=t}
   cloudState();btn.disabled=true
   try{
-   if(!AtlasAI.ready()){
-    await AtlasAI.login(c.signal,report)
-    report('Connected. Check the passage, then choose Send passage & explain.')
+   if(action==='send'){
+    await batches(c.signal,report)
    }else{
-    report('Preparing a diagram and explanation for each part…')
-    const guide=await AtlasAI.explain(work.parts,c.signal)
-    if(c.signal.aborted)return
-    received(guide);report('Ready. Check the notes against your passage.');focusResult()
+    if(action==='return')await AtlasAI.exchange(returning,c.signal,report)
+    else await AtlasAI.login(c.signal,report,action==='same'?work.source:undefined)
+    if(AtlasAI.ready())report('Connected. Check the passage, then choose '+(completed()&&completed()<work.parts.length?'Resume.':'Send passage & explain.'))
    }
   }catch(e){report(e instanceof TypeError?'Could not connect. Try again or use the ChatGPT option.':e.message)}
   finally{if(job===c){job=null;btn.disabled=false;cloudState()}}

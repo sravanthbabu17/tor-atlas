@@ -94,3 +94,9 @@
 .scWords dt{font-weight:650;font-size:.95rem}
 .scWords dd{color:var(--muted);font-size:.94rem;margin:3px 0 14px}
 .scWords dd:last-child{margin-bottom:0}
+
+.pgCloudBox [hidden]{display:none!important}
+#pgPlan,.pgProgress{background:#e7f6f1;color:#154f43;padding:9px 11px;border-radius:10px;display:block}
+#pgAlternate{margin:8px 0}
+#pgAlternate summary{color:#512c9a;cursor:pointer}
+#pgStatus,.pgProgress{overflow-wrap:anywhere}

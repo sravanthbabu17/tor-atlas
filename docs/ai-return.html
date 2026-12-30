@@ -7,12 +7,27 @@
 (()=>{
  const params=new URLSearchParams(location.search),state=params.get('state'),code=params.get('code')
  history.replaceState(null,'',location.pathname)
- if(!/^[A-Za-z0-9_-]{43}$/.test(state||'')||!code)return
+ if(!/^[A-Za-z0-9_-]{43}$/.test(state||'')||!code||typeof BroadcastChannel==='undefined'){
+  document.getElementById('status').textContent='Sign-in did not finish. In the original tab choose Cancel, then “Trouble with the new tab?” to sign in there.'
+  return
+ }
  const c=new BroadcastChannel('atlas-v6-'+state),msg=document.getElementById('status')
  msg.textContent='Return to the tab where you started Tor Atlas to finish connecting.'
- c.onmessage=({data})=>{
-  if(data?.received){c.close();msg.textContent='Return to Tor Atlas to choose whether to send your passage. You can close this tab.';window.close()}
+ const send=()=>c.postMessage({state,code})
+ const retry=setInterval(send,1500)
+ function close(){
+  clearInterval(retry);clearTimeout(deadline)
+  document.removeEventListener('visibilitychange',send)
+  c.close()
  }
- c.postMessage({state,code})
+ const deadline=setTimeout(()=>{
+  close()
+  msg.textContent='Confirmation could not reach Tor Atlas. Return to the original tab, choose Cancel and use “Trouble with the new tab?”'
+ },45000)
+ document.addEventListener('visibilitychange',send)
+ c.onmessage=({data})=>{
+  if(data?.received){close();msg.textContent='Return to Tor Atlas to choose whether to send your passage. You can close this tab.';window.close()}
+ }
+ send()
 })()
 </script></body></html>
