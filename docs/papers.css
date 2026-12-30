@@ -1,0 +1,105 @@
+/* Research papers shares the typography and controls of Tor Atlas. */
+.top nav{gap:clamp(16px,2.1vw,36px)}
+.pWrap{max-width:970px;overflow-wrap:anywhere}
+.pWrap h1{margin:8px 0 0;letter-spacing:-.045em}
+.pTitle,.pNav,.pMeta,.pCounts,.pToolbar,.pLinks,.pChips{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pTitle,.pReturn,.pToolbar,.pCounts{justify-content:space-between}
+.pTitle{margin:5px 0 22px}
+.pBadge,.pLesson{display:inline-flex;align-items:center;gap:8px;font-size:.94rem}
+.pStart,.pFocus,.pInfo{padding:21px 26px;background:#f4f0ff;border:1px solid #e6ddfa;border-radius:17px}
+.pStart{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.pStart svg{width:160px;flex:none}
+.pStart b{font-size:1.26rem;letter-spacing:-.02em}
+.pStart p,.pFocus p,.pInfo p{margin:5px 0 12px;max-width:62ch}
+.pNav{gap:15px;font-size:.94rem}
+.pNav button,.pCounts button{font-weight:600;color:var(--violet);padding:4px 0}
+.pNav button:hover,.pCounts button:hover{text-decoration:underline}
+.pChips{gap:7px;margin:21px 0 12px}
+.pChips button{border:1px solid var(--line);border-radius:24px;padding:7px 14px;font-size:.89rem;font-weight:600;color:var(--muted)}
+.pChips button[aria-pressed=true]{color:white;background:#5833b0;border-color:#5833b0}
+.pChips button:hover{text-decoration:none;border-color:#b19bdd}
+.pFilters,.pField{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10px;margin:14px 0}
+.pFilters select,.pField select,.pFilters input[type=search]{font-size:.94rem;padding:10px 12px;min-height:44px}
+.pToolbar{margin:19px 0 6px;padding:12px 14px 12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:13px;font-size:.93rem}
+.pToolbar a{display:flex;align-items:center;gap:9px}
+.pToolbar strong{border-radius:50px;min-width:28px;padding:2px 6px;text-align:center;background:#eae2fb;color:#5928ba}
+.pToolbar button{padding:9px 16px;min-height:40px}
+.pToolbar button:disabled{background:#e5e2ef;color:#645e76;cursor:not-allowed;border-color:transparent}
+.paperTick{cursor:pointer;display:inline-flex;gap:9px;align-items:center;color:#514969;font-size:.92rem;font-weight:550;min-height:36px}
+.paperTick input[type=checkbox]{width:19px;height:19px;flex:none;cursor:pointer;margin:0;padding:0;accent-color:var(--violet)}
+.pCounts{font-size:.86rem;color:var(--muted);padding:7px 3px;gap:10px}
+.pCounts .paperTick{font-size:inherit}
+.pCard,.pReviewRow{margin:0 0 14px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:21px 23px}
+.pCard{display:grid;grid-template-columns:23px 1fr;gap:13px}
+.pCard:has(input:checked){border-color:#b69ce9;background:#fdfbff}
+.pCard .paperTick{display:flex;justify-content:center;margin-top:-5px}
+.pMeta,.pBy,.pLinks span{color:var(--muted);font-size:.855rem;gap:9px;line-height:1.46}
+.pTag,.pGreen{background:#f1edfc;color:#6435bf;font-size:.785rem;font-weight:650;border-radius:7px;padding:4px 9px}
+.pGreen{background:#e1f6ef;color:#126557}
+.pCard h2,.pReviewRow h2,.pSteps h2{font-size:1.23rem;letter-spacing:-.02em;line-height:1.31}
+.pCard h2{margin:10px 0 0}
+.pCard h2 a,.pReviewRow h2 a{color:var(--ink)}
+.pBy{margin:6px 0 8px}
+.pQ{margin:10px 0;font-size:.96rem}
+.pLinks{font-size:.92rem;gap:16px;margin-top:12px}
+.pLinks a.outline{border:0;padding:0;font:inherit;color:var(--muted);font-weight:570;min-height:0}
+.pLinks a:hover{color:var(--violet)}
+.pLinks span{margin-left:auto}
+.pDetail{max-width:850px}
+.pDetail .pReturn{margin:3px 0 21px}
+.pDetail h1{font-size:clamp(1.7rem,2.6vw,2.45rem);line-height:1.16;letter-spacing:-.04em;margin:12px 0}
+.pDetail .pBy{font-size:.94rem}
+.pOrigin{margin:16px 0 24px;gap:10px}
+.pOrigin .paperTick{margin-left:auto}
+.pFocus h2{font-size:1.38rem;line-height:1.32;margin:10px 0}
+.pFocus p{max-width:none;margin-bottom:0}
+.pSec{margin:30px 0 12px;font-size:1.36rem}
+.pBases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px;margin:12px 0 20px}
+.pPrereq{display:block;color:#57516a;font-weight:450;line-height:1.48;padding:15px;font-size:.92rem;border:1px solid var(--line);border-radius:13px}
+.pPrereq span{display:block;color:var(--violet);font-weight:680;margin-bottom:5px}
+.pPrereq:hover{text-decoration:none;background:#fbf9ff;border-color:#bda4ec}
+.pSteps{margin-top:24px}
+.pSteps section{display:grid;grid-template-columns:37px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.pSteps section>b{color:var(--violet);background:#f2edfc;display:grid;place-items:center;height:36px;font-size:.88rem;border-radius:11px}
+.pSteps h2{margin:4px 0 7px}
+.pSteps p{margin:0;max-width:74ch;line-height:1.74}
+.pSteps section:nth-child(3)>b{color:#106451;background:#e2f6ec}
+.pSteps section:nth-child(5)>b{color:#894614;background:#fff0d9}
+.pInfo{margin:20px 0}
+.pField{grid-template-columns:1.3fr 1fr}
+.pReviewRow{margin-top:16px}
+.pReviewRow label input,.pReviewRow select{margin-top:6px}
+.pReviewRow h2{margin:9px 0 17px}
+.pWarn{color:#9a4611;display:block;margin-top:6px}
+@media(max-width:1190px){.top nav{gap:18px}.top{gap:14px}#searchBtn{min-width:auto}#searchBtn span,#searchBtn kbd{display:none}}
+@media(max-width:1040px){.top nav .icon{display:none}.top nav{gap:16px}}
+@media(max-width:820px) and (min-width:701px){.top nav a{font-size:.85rem}.top nav{gap:12px}.top .brand{font-size:1.13rem}.top .brand img{width:28px}.top{gap:9px}.top .brand{gap:4px}}
+@media(max-width:700px){
+ #searchBtn span{display:inline}.top nav{gap:5px}
+ .pStart svg{width:92px}.pStart{gap:6px}.pStart,.pFocus,.pInfo{padding:16px}
+ .pTitle{margin:0 0 15px;gap:6px}.pTitle h1{font-size:1.94rem}.pTitle .cap{font-size:.72rem}
+ .pBadge{font-size:.85rem}.pFilters{grid-template-columns:1fr 1fr;gap:7px}
+ .pFilters input[type=search]{grid-column:1/-1}
+ .pFilters select{padding:8px 6px}.pChips button{font-size:.8rem;padding:6px 10px}
+ .pSteps section{grid-template-columns:29px 1fr;gap:10px;padding:16px 0}
+ .pSteps section>b{height:30px;border-radius:8px;font-size:.8rem}.pSteps h2{font-size:1.13rem}
+ .pCard,.pReviewRow{padding:16px 13px}.pCard{gap:9px;grid-template-columns:19px 1fr}
+ .pCard h2,.pReviewRow h2{font-size:1.09rem}.pMeta{font-size:.8rem;gap:5px}
+ .pLinks{gap:10px}.pLinks span{display:none}.pField{grid-template-columns:1fr}
+ .pOrigin .paperTick{margin:0}.pToolbar{margin-top:12px;padding:10px;gap:6px;font-size:.88rem}
+ .pToolbar button{padding:8px 11px;font-size:.87rem}.pToolbar strong{min-width:23px}
+}
+@media(max-width:550px){
+ .top nav{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr 1fr;height:62px;gap:0}
+ .top nav a{display:flex;justify-content:center;align-items:center;text-align:center;line-height:1.22;white-space:normal;font-size:clamp(.72rem,3.2vw,.875rem)}
+ .pStart{position:relative;display:block}.pStart p{font-size:.94rem;margin-right:47px}.pStart svg{position:absolute;top:12px;right:9px;width:62px}
+ .pToolbar button{width:100%}.pToolbar{justify-content:center}
+ .pNav{gap:8px 14px}.pStart .pNav{font-size:.88rem}.pCounts{gap:4px;font-size:.79rem}
+ .pChips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .pChips button{min-height:34px}.pCard .paperTick{width:36px;margin-left:-9px}
+}
+.pSections{padding:9px 0 15px}
+.pSections h2{color:#573399}
+.pSections .folds{margin-top:13px}
+.pSections .muted button{color:var(--violet);font-size:inherit;font-weight:650;padding:0 3px}
+.pSections .fold>div{line-height:1.67}

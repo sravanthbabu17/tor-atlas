@@ -23,14 +23,14 @@ bag:'M4 6h16v14H4ZM9 6V3h6v3M4 12h16',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1
 function icon(i){return `<svg class="icon ${i}" width="20" height="20" viewBox="0 0 24 24" fill="${i==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${i==='pause'?3.6:1.75}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[i]}"/></svg>`}
 const el=id=>document.getElementById(id)
 const esc=x=>String(x??'').replace(/[<>"'&]/g,s=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&#39;','"':'&quot;'}[s]))
-let data={done:[],notes:{},review:{},log:[],read:[],last:0},safeStorage=true,screenPage='learn',item=0
+let data={pool:[],decisions:{},done:[],notes:{},review:{},log:[],read:[],last:0},safeStorage=true,screenPage='learn',item=0
 try{Object.assign(data,JSON.parse(localStorage.getItem('tor-atlas-v1')||'{}'))}catch{safeStorage=false}
 function save(){try{localStorage.setItem('tor-atlas-v1',JSON.stringify(data))}catch{safeStorage=false;notify('Storage unavailable. Export notes before leaving.')}}
 let toast
 function notify(s){clearTimeout(toast);el('notice').textContent=s;el('notice').className="shown";toast=setTimeout(()=>el('notice').className='',3000)}
-const tabDefs=[['learn','book','Lessons'],['evidence','evidence','Evidence'],['survey','pen','Survey desk'],['viva','mic','Viva practice']]
-const labels={fields:'Field reports',papers:'Reading list',compare:'Compare sources',plan:'Paper outline',notes:'My notes',methods:'Search log',check:'Citation check',quiz:'Quick quiz',oral:'Oral exam',review:'Review queue'}
-const sideItems={evidence:[['fields','globe'],['papers','library'],['compare','evidence']],survey:[['plan','pen'],['notes','notes'],['methods','search'],['check','done']],viva:[['quiz','list'],['oral','mic'],['review','again']]}
+const tabDefs=[['learn','book','Lessons'],['research','library','Research papers'],['evidence','evidence','Evidence'],['survey','pen','Survey desk'],['viva','mic','Viva practice']]
+const labels={guides:'All guides',index:'Survey references',export:'Review & export',fields:'Field reports',papers:'Reading list',compare:'Compare sources',plan:'Paper outline',notes:'My notes',methods:'Search log',check:'Citation check',quiz:'Quick quiz',oral:'Oral exam',review:'Review queue'}
+const sideItems={research:[['guides','library'],['index','list'],['export','download']],evidence:[['fields','globe'],['papers','library'],['compare','evidence']],survey:[['plan','pen'],['notes','notes'],['methods','search'],['check','done']],viva:[['quiz','list'],['oral','mic'],['review','again']]}
 function renderRail(){
  let prog=data.done.length,learn=screenPage==='learn'
  el('tabs').innerHTML=tabDefs.map(([id,ic,n])=>`<a href="#${id}${id==='learn'?'/'+data.last:''}" ${screenPage===id?'aria-current="page"':''}>${icon(ic)}${n}</a>`).join('')
@@ -66,10 +66,11 @@ function render(){
  if(learn){data.last=item;save();route='tor';stopIndex=0}
  renderRail()
  document.title=(learn?lessons[item][0]:labels[item])+' · Tor Atlas'
- el('content').innerHTML=learn?lessonPage():screenPage==='viva'?practicePage():researchPage()
+ el('content').innerHTML=learn?lessonPage():screenPage==='research'?papersView():screenPage==='viva'?practicePage():researchPage()
  if(learn&&item===0)drawMap()
  if(learn&&item===4)calc()
  if(item==='papers')listPapers()
+ if(screenPage==='research')mountPapers()
  if(item==='compare')comparison()
  el('content').focus({preventScroll:true});window.scrollTo(0,0)
 }
@@ -82,10 +83,10 @@ function panel(title,body,back=''){
 function ext(url,n){return `<a href="${url}" rel="noreferrer noopener" target="_blank" class="outline">${n}</a>`}
 function openSource(id){
  let s=sources[id]
- panel('Source notes',`<span class="tag">${s.kind}</span><p class="muted">${s.venue} · ${s.short}</p><h2>${s.title}</h2><h3>What it supports</h3><p>${s.result}</p><h3>Limit on the claim</h3><p>${s.caution}</p><h3>Where to read</h3><p>${s.where}</p><div class="flex">${ext(s.url,'Open original')}${secondaryLinks[id]?ext(secondaryLinks[id][1],secondaryLinks[id][0]):''}</div><hr><button class="mark" id="read" onclick="toggleRead('${id}')">${readLabel(id)}</button>${inputNote(id,'What did you verify in the original? Add page, method, result and a limitation.')}`)
+ panel('Source notes',`<span class="tag">${s.kind}</span><p class="muted">${s.venue} · ${s.short}</p><h2>${s.title}</h2><h3>What it supports</h3><p>${s.result}</p><h3>Limit on the claim</h3><p>${s.caution}</p><h3>Where to read</h3><p>${s.where}</p><div class="flex"><a class="primary" href="#research/guides/${id}" onclick="el('modal').close()">Read full guide</a>${ext(s.url,'Open original')}${secondaryLinks[id]?ext(secondaryLinks[id][1],secondaryLinks[id][0]):''}</div><hr><button class="mark" id="read" onclick="toggleRead('${id}')">${readLabel(id)}</button>${inputNote(id,'What did you verify in the original? Add page, method, result and a limitation.')}`)
 }
 function readLabel(id){return data.read.includes(id)?icon('done')+'Original read':icon('circle')+'Mark original as read'}
-function toggleRead(id){data.read=data.read.includes(id)?data.read.filter(k=>k!==id):[...data.read,id];save();el('read').innerHTML=readLabel(id);if(item==='papers')listPapers()}
+function toggleRead(id){data.read=data.read.includes(id)?data.read.filter(k=>k!==id):[...data.read,id];save();el('read').innerHTML=readLabel(id);if(item==='papers')listPapers();if(el('pRead'))el('pRead').innerHTML=readLabel(id)}
 function inputNote(id,prompt){return `<div class="notebox"><label for="n-${id}">${prompt}</label><textarea rows="4" id="n-${id}" oninput="data.notes['${id}']=this.value;save()" placeholder="In my own words…">${esc(data.notes[id])}</textarea><small>${safeStorage?'Saved in this browser. Export from My notes.':'Storage unavailable. Export before closing.'}</small></div>`}
 function openIndex(which='all'){
  panel(which==='all'?'Search Tor Atlas':'Glossary',`<input type="search" id="query" aria-label="Search" placeholder="${which==='all'?'Search lessons, terms or studies…':'Find a term…'}" oninput="lookup('${which}')"><div id="results"></div>`)
@@ -109,6 +110,7 @@ function quickGuide(){
  panel('How to use Tor Atlas', `<h3>1. Follow one request</h3><p>Open <a href="#learn/0" onclick="el('modal').close()">Tor basics</a>. Select Direct, Tor and Tor + bridge. Use Next stop to explain what each computer can see. On a phone, use Study path to choose a lesson.</p>
  <h3>2. Test an idea</h3><p>In <a href="#learn/1" onclick="el('modal').close()">Bridges &amp; blocking</a>, compare Bridge + obfs4 with Address exposed. What changed even though the encryption stayed the same?</p>
  <h3>3. Study the evidence</h3><p>Use the <a href="#learn/7" onclick="el('modal').close()">35-page reading guide</a> alongside the original. In <a href="#evidence/compare" onclick="el('modal').close()">Compare sources</a>, start with the PTPerf and Snowflake pair. Write one finding and one caveat from each original.</p>
+ <h3>Build a reading list</h3><p>Open <a href="#research" onclick="el('modal').close()">Research papers</a>. Follow the foundation links in each guide. Tick records, choose Review &amp; export, and record decisions before downloading a PRISMA-style Excel workbook. Selection alone never counts as inclusion.</p>
  <h3>4. Practise speaking</h3><p>Take the <a href="#viva/quiz" onclick="el('modal').close()">quiz</a>, revisit mistakes, then answer a prompt in <a href="#viva/oral" onclick="el('modal').close()">Oral exam</a> before revealing the key points.</p>
  <h3>5. Save your work</h3><p>Use <a href="#survey/notes" onclick="el('modal').close()">My notes</a> to download your notes and search log. Data stays in this browser on this copy. No account sync is included. Original source links need internet access.</p>`)
 }
