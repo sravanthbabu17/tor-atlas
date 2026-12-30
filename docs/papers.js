@@ -67,6 +67,7 @@ function papersView(){
  const id=location.hash.split('/')[2]
  if(item==='guides'&&Object.hasOwn(guides,id)){rememberPaper=id;return pDetail(id)}
  if(item==='export')return pReview()
+ if(item==='ideas')return casePage(id)
  pLastList=item
  const idx=item==='index',f=pSetup[item]
  const cats=idx?['All references','With guides','Index only','Web sources','Selected']:['All guides','First six','2025–2026','Research','Survey','Web sources','Preprint','Extended abstract','Forthcoming','Method','Read','Unread','Selected']
@@ -76,7 +77,7 @@ function papersView(){
  <a class="pBadge" href="#research/${idx?'guides':'index'}">${icon(idx?'book':'list')}${idx?'All guides':'138 references'}</a></div>
  ${idx?`<p class="lead">Search by reference number, title or author. ${Object.keys(byNumber).length} entries link to guides. Other entries are citation leads transcribed from the survey. Verify dates, titles and publication status before citing. Entries [77] and [136] appear to describe the same work.</p>
  <div class="pNav"><a href="${pGuideLink('review')}">Read the survey guide</a>${ext(sources.review.url,'Open survey')}</div>`:
- `<div class="pStart"><div><b>New to this topic?</b><p>Begin with how Tor works. Then follow the linked papers from a design to its real-world limits.</p><div class="pNav"><a href="${pGuideLink('tor')}">Start with Tor →</a><button onclick="pFilter('First six')">Show the first six</button></div></div>
+ `<div class="pStart"><div><b>What can you argue from the evidence?</b><p>Start with a paper or work through a comparison. Try explaining why the same transport can look fast in one test and slow in another.</p><div class="pNav pLaunch"><a class="primary" href="#research/ideas">Develop an idea →</a><a href="#research/ideas/speed">Try the Snowflake case</a></div><div class="pNav"><a href="${pGuideLink('tor')}">Start with Tor →</a><button onclick="pFilter('First six')">Show the first six</button></div></div>
  <svg viewBox="0 0 170 112" aria-hidden="true"><ellipse cx="92" cy="99" rx="68" ry="7" fill="#ddd4f7"/><g stroke="#463265" stroke-width="2.1" stroke-linejoin="round"><path fill="#94dccc" d="M22 69 98 50l51 18v15L73 102 22 84Z"/><path fill="#fff" d="m73 89 73-18v9L73 99Z"/><path fill="#ffcf80" d="m29 48 73-17 49 18v15L78 82 29 64Z"/><path fill="#fff" d="m78 69 70-17v9L78 79Z"/><path fill="#a88beb" d="m19 30 80-19 49 17v16L68 64 19 47Z"/><path fill="#fff" d="m68 50 77-19v10L68 61Z"/><path fill="#ff9281" d="m102 39 15-4v24l-7-3-8 7Z"/><path fill="none" d="m19 30 49 18 80-20M29 48l49 19 73-18M22 69l51 18 76-19M57 30l32-8M67 34l22-6"/></g></svg></div>
  <div class="pNav pChips">${['All guides','2025–2026','Web sources','Selected'].map(c=>`<button data-quick="${c}" onclick="pFilter('${c}')">${c}</button>`).join('')}</div>`}
  <div class="pFilters"><input type="search" id="pFind" placeholder="${idx?'Try [16] or Snowflake':'Search title, author or idea'}" aria-label="Search papers" value="${esc(f.q)}" oninput="pList()"><select aria-label="Filter by collection" id="pKind" onchange="pList()">${pOptions(cats,f.filter)}</select><select id="pTopic" aria-label="Filter by topic" onchange="pList()">${pOptions(topics,f.topic)}</select></div>
@@ -103,7 +104,7 @@ function pList(){
  const filtered=rosters[item].filter(k=>{
   const s=paperDB[k],isGuide=!!s.question
   if(topic!=='All topics'&&topic!==s.topic)return false
-  if(no?s.ref!==no:!(Object.values(s).join(' ').toLowerCase().includes(term)))return false
+  if(no?s.ref!==no:!((Object.values(s).join(' ')+' '+(closeReadings[k]?.rows.flat().join(' ')||fieldLimits[k]||'')).toLowerCase().includes(term)))return false
   return filter.startsWith('All ') || filter===s.kind || filter==='Web sources'&&webRecord(s) || filter==='With guides'&&isGuide || filter==='Index only'&&!isGuide || filter==='Read'&&data.read.includes(k) || filter==='Unread'&&!data.read.includes(k) ||filter==='First six'&&firstSix.includes(k)||filter==='2025–2026'&&['2025','2026'].includes(pYear(k)) ||filter==='Selected'&&data.pool.includes(k)
  })
  if(filter==='2025–2026')filtered.sort((a,b)=>pYear(b).localeCompare(pYear(a)))
@@ -119,7 +120,7 @@ function pCard(k){
  <div class="pMeta"><span class="pTag ${webRecord(s)?'pGreen':''}">${s.kind}</span><span>${esc(s.venue)}</span>${s.ref?'<span>['+s.ref+']</span>':''}${data.read.includes(k)?'<span class="pGreen">Original read</span>':''}</div>
  <h2>${g?`<a href="${link}">${esc(s.title)}</a>`:esc(s.title)}</h2><p class="pBy">${esc(s.authors)}</p>
  ${g?`<p class="pQ">${esc(s.question)}</p>`:''}
- <div class="pLinks">${g?`<a href="${link}">Read guide →</a>`:''}${pDirect(s)}${s.base.length?`<span>${s.base.length} foundation${s.base.length>1?'s':''}</span>`:''}</div></div></article>`
+ <div class="pLinks">${g?`<a href="${link}">Read guide →</a>`:''}${pDirect(s)}${g?`<a href="${ideaLink(ideaMap[k])}">Compare evidence</a>`:''}${s.base.length?`<span>${s.base.length} foundation${s.base.length>1?'s':''}</span>`:''}</div></div></article>`
 }
 const scopeHints={
  Overview:'What is the security goal and who can observe the connection?',
@@ -134,11 +135,6 @@ const scopeHints={
  Refraction:'What cooperation does the network path require?',
  'Field evidence':'Which observations were independently measured, and on what dates?'
 }
-function sectionWalk(id){
- const sections=landmarks[id]
- if(!sections)return ''
- return `<div class="pSections"><h2>Section by section</h2><p class="muted">Use these reading landmarks alongside the linked version. The labels summarize the argument. <button onclick="pExpand(this)">Expand all</button></p><div class="folds">${sections.map(([key,why],i)=>`<details class="fold" ${i?'':'open'}><summary>${esc(key)}</summary><div>${esc(why)}</div></details>`).join('')}</div></div>`
-}
 function pExpand(b){
  const expand=b.textContent==='Expand all'
  b.closest('.pSections').querySelectorAll('details').forEach(x=>x.open=expand)
@@ -149,20 +145,25 @@ function pDetail(id){
  const next=rosters.guides.filter(k=>guides[k].base.includes(id)).slice(0,4)
  const related=next.length?next:rosters.guides.filter(k=>k!==id&&!s.base.includes(k)&&guides[k].topic===s.topic).slice(0,3)
  const linkTo=k=>`<a class="pPrereq" href="${pGuideLink(k)}"><span>${esc(sources[k].short)} →</span>${esc(guides[k].question)}</a>`
- const parts=[['The idea in plain English',s.concept],['How to read the method',s.method],['What the source supports',s.result],['A way to remember it',s.example],['Limits and open questions',s.caution]]
+ const reading=closeReadings[id],ideaKey=ideaMap[id]
+ const parts=[['What the source supports',s.result],['A way to remember it',s.example],['Limits and open questions',s.caution]]
  return `<article class="pWrap pDetail">
  <div class="pNav pReturn"><button onclick="pBack()">← Back to list</button><a href="#research/export">Review &amp; export (<span data-total></span>)</a></div>
  <div class="pMeta"><span class="pTag">${esc(s.kind)}</span>${esc(s.venue)} · ${pLocation(s)}</div>
  <h1>${esc(s.title)}</h1><p class="pBy">${esc(s.authors)}</p>
  <div class="pNav pOrigin">${pDirect(s)}${extra?ext(extra[1],extra[0]):''}${pCheck(id,true)}</div>
- <div class="pFocus"><div class="cap purple">${esc(s.design)}</div><h2>${esc(s.question)}</h2><p>${esc(s.where)}</p></div>
+ <div class="pFocus"><div class="cap purple">${esc(s.design)}</div><h2>${esc(s.question)}</h2><p>${esc(reading?.lead||s.where)}</p></div>
+ <div class="pNav pLaunch">${reading?`<button class="outline" onclick="jumpTo('walk')">${previewGuides.has(id)?'Read the preview':'Read by section'} ↓</button>`:''}<a href="${ideaLink(ideaKey)}">Develop an idea →</a></div>
  <h2 class="pSec">Before you read</h2>
  <a class="pLesson" href="#learn/${s.lesson}">${icon('book')} Lesson ${s.lesson+1} · ${esc(lessons[s.lesson][0])}</a>
  ${s.base.length?`<div class="pBases">${s.base.map(linkTo).join('')}</div>`:'<p>Start here. No prior paper is required.</p>'}
  ${id==='review'?'<p><a href="#learn/7">Walk through all 35 pages →</a> · <a href="#research/index">Browse all 138 references</a></p>':''}
- <div class="pSteps">${parts.map(([name,body],i)=>`<section><b aria-hidden="true">0${i+1}</b><div><h2>${name}</h2><p>${esc(body)}</p></div></section>${i===1?sectionWalk(id):''}`).join('')}</div>
+ <div class="closeIntro"><h2 class="pSec">The idea in plain English</h2><p>${esc(s.concept)}</p>${reading?'':'<p>'+esc(s.method)+'</p>'}</div>
+ ${paperEvidence(id)}${miniChart(id)}
+ ${comparePrompt(id)}
+ <div class="pSteps">${parts.map(([name,body],i)=>`<section><b aria-hidden="true">0${i+1}</b><div><h2>${name}</h2><p>${esc(body)}</p></div></section>`).join('')}</div>
  <section class="recall"><div class="cap purple">${icon('talk')} Practise for the viva</div><h3>${esc(s.challenge)}</h3><details><summary>What to cover</summary><p>${scopeHints[s.topic]} Use the original to give one concrete observation. Explain why this qualification matters.</p><p>${esc(s.caution)}</p></details></section>
- <h2 class="pSec">Bring it into your survey</h2><p>${scopeHints[s.topic]} Pick one finding and check its page or figure before you cite it.</p>
+ <h2 class="pSec">Your reading note</h2><p>${esc(scopeHints[s.topic])} <a href="${ideaLink(ideaKey)}">Test your reasoning against other sources →</a></p>
  <button class="mark" id="read" onclick="toggleRead('${id}')">${readLabel(id)}</button>
  ${inputNote(id,'In your own words, record the page, evidence, comparison and one limitation.')}
  ${related.length?`<h2 class="pSec">Read next</h2><div class="pBases">${related.map(linkTo).join('')}</div>`:''}

@@ -103,3 +103,75 @@
 .pSections .folds{margin-top:13px}
 .pSections .muted button{color:var(--violet);font-size:inherit;font-weight:650;padding:0 3px}
 .pSections .fold>div{line-height:1.67}
+/* Source readings and comparison exercises */
+.pLaunch{margin:18px 0 12px}
+.pWrap .outline,.pWrap button.outline{border:1px solid #d5c6f4;border-radius:10px;padding:8px 14px;background:white;color:#5834ad}
+.pWrap .pLinks .outline{border:none;background:none;padding:0}
+.pWrap .pNav .outline:hover{text-decoration:none;background:#f8f6ff}
+.ideaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px;margin:27px 0}
+.ideaTile,.ideaGate,.fieldRead{border-radius:16px;padding:22px;border:1px solid #e0d8f3;background:#fbfaff}
+.ideaTile{display:flex;flex-direction:column;align-items:start;gap:12px;transition:background .16s}
+.ideaTile:hover{background:#f4eeff;text-decoration:none;border-color:#ad9bda}
+.ideaTile:nth-child(even){background:#f4fcf9;border-color:#cfe7df}
+.ideaTile:nth-child(even):hover{background:#e8f7f1;border-color:#89cdb7}
+.ideaTile:nth-child(even) .cap{color:#166553}
+.ideaTile .cap,.ideaGate .cap{letter-spacing:.065em;line-height:1.55;font-size:.73rem}
+.ideaTile b{font-size:1.35rem;line-height:1.25;color:var(--ink);letter-spacing:-.03em}
+.ideaTile p{font-weight:400;margin:0;font-size:.965rem}
+.ideaTile>span:last-child{margin-top:auto;font-size:.91rem}
+.ideaGate,.fieldRead{margin:24px 0;background:#f5f0ff}
+.ideaGate h2,.closeRead h2,.ideaQuiz h2{font-size:1.37rem;line-height:1.35;margin-top:8px}
+.ideaGate p,.fieldRead p{margin-bottom:9px}
+.ideaFact{display:grid;grid-template-columns:36px 1fr;gap:14px;border-bottom:1px solid var(--line);padding:16px 0}
+.ideaFact>span,.ideaOption>span,.unitNo{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#f0ebff;color:#6332b3;font-size:.93rem;font-weight:700}
+.ideaFact small{margin-top:4px;color:#625775}
+.ideaFact p{margin:5px 0;max-width:70ch}
+.ideaQuiz{background:#f6f4fc;border:1px solid #e6def6;padding:24px;border-radius:18px;margin:26px 0}
+.ideaQuiz h2{margin-bottom:18px}
+.ideaOption{display:flex;align-items:center;width:100%;margin-top:9px;justify-content:start;padding:13px 15px;gap:13px;background:white;border-radius:12px;text-align:left;border:1px solid #e0daec;font-size:1rem;font-weight:500;line-height:1.5}
+.ideaOption>span,.unitNo{width:26px;height:26px;font-size:.8rem;border-radius:7px}
+.ideaOption:hover{border-color:var(--violet)}
+.ideaOption[aria-pressed=true],.reason.rethink{background:#fff5e3;border-color:#e4ba79;color:#764614}
+.ideaOption.supported[aria-pressed=true],.reason.yes,.readingTask{color:#174f46;background:#e8f9f1;border-color:#72c6aa}
+.reason,.readingTask{border-radius:12px;margin:14px 0 0;padding:14px 16px}
+.reason p{color:inherit;margin:5px 0 0}
+#reasoning:empty{display:none}
+.ideaPage .notebox,.ideaPage .pInfo{margin:22px 0}
+#walk,.closeRead .fold,.ideaPage section{scroll-margin:20px}
+#walk:focus,.ideaPage section:focus{outline:none}
+.closeRead .pReturn{margin:6px 0 10px}
+.closeRead .pReturn h2{margin:0}
+.closeRead .fold>div{line-height:1.65}
+.closeRead .fold>div p{max-width:69ch}
+.closeRead .fold summary{font-size:1.02rem}
+.closeRead .fold[open] .unitNo{background:#6239bf;color:white}
+.readingTask{font-size:.96rem}
+.readingTask strong{display:block;color:#126856;margin-bottom:3px}
+.pdfPin,.surveyPage,.nextUnit{display:inline-block;margin:15px 20px 0 0;font-size:.9rem}
+.nextUnit{color:var(--violet)}
+.eChart{border-radius:16px;margin:17px 0 24px;padding:21px 24px;background:#fbfafc;border:1px solid var(--line);font-size:.93rem}
+.eChart figcaption{font-size:1.14rem;margin-bottom:16px;font-weight:660;letter-spacing:-.02em}
+.eBar{display:grid;grid-template-columns:minmax(124px,24%) 1fr 65px;align-items:center;gap:12px;margin:12px 0}
+.eBar div{background:#ede8f8;border-radius:6px;overflow:hidden}
+.eBar i{display:block;height:16px;background:#7450cd;border-radius:6px}
+.eBar:nth-of-type(even) i{background:#178370}
+.eBar b{text-align:right;font-variant-numeric:tabular-nums}
+.eChart p{margin:14px 0 5px}
+.eChart a{font-size:.86rem}
+.baseLab{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.baseLab select{margin:9px 0 12px}
+@media(max-width:600px){
+ .eChart,.ideaGate,.ideaTile,.ideaQuiz,.fieldRead{padding:16px}
+ .ideaOption{gap:9px;padding:11px 9px;font-size:.95rem}
+ .eBar{grid-template-columns:105px 1fr 48px;gap:8px;font-size:.82rem}
+ .ideaFact{gap:8px;grid-template-columns:28px 1fr}
+ .ideaFact>span{width:27px;height:27px}
+ .closeRead .fold summary{font-size:.95rem;gap:9px}
+ .closeRead .fold>div{padding:0 15px 17px}
+ .readingTask{padding:12px}
+ .pStart .pLaunch{display:grid;justify-items:start}
+ .ideaGrid{grid-template-columns:minmax(0,1fr)}
+ .pLaunch a.primary{padding:10px 12px}
+}
+
+.ideaFact .sourcePin{font-size:.875rem;display:inline-block;margin:2px 0 0}

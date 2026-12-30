@@ -93,6 +93,7 @@ function addLog(e){
 function logs(){return '<h2 class="section">Saved searches · '+data.log.length+'</h2>'+data.log.map((a,i)=>`<div class="paper log"><div class="between"><b>${esc(a.venue)}</b><small>${esc(a.date)}</small></div><p>${esc(a.q)}</p><span class="tag">${a.found} found · ${a.kept} retained</span><p>${esc(a.why)}</p><button onclick="removeSearch(${i},this)">Remove</button></div>`).join('')}
 function removeSearch(i,b){if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirm removal';return}data.log.splice(i,1);save();el('logs').innerHTML=logs()}
 function noteTitle(k){
+ if(k.startsWith('idea_'))return ideaTitle(k)
  if(sources[k])return sources[k].short+' · '+sources[k].title
  if(k.startsWith('lesson'))return lessons[Number(k.slice(6))][0]
  if(k.startsWith('oral'))return oral[Number(k.slice(4))][0]
