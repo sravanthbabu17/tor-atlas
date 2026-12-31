@@ -4,6 +4,10 @@
 
 An interactive visual study guide to Tor pluggable transports, censorship resistance, attacks, defenses and performance trade-offs. Includes eight lessons, a reading guide, source comparisons, a survey planning desk, and viva practice.
 
+## Four-transport reading path
+
+[Study the four transports](https://sravanthbabu17.github.io/tor-atlas/#research/path) in Research papers. Choose a transport, open a section, check the original and practise explaining what the measurement establishes. Related works, partial previews and field reports are labelled separately. Section checkmarks are local study aids. They never mark a paper read or change screening decisions.
+
 ## Start studying
 
 Open `docs/index.html` in your browser. The lessons and exercises run without a server or a build step. Links to original papers require an internet connection.
