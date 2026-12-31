@@ -29,8 +29,8 @@ function save(){try{localStorage.setItem('tor-atlas-v1',JSON.stringify(data))}ca
 let toast
 function notify(s){clearTimeout(toast);el('notice').textContent=s;el('notice').className="shown";toast=setTimeout(()=>el('notice').className='',3000)}
 const tabDefs=[['learn','book','Lessons'],['research','library','Research papers'],['evidence','evidence','Evidence'],['survey','pen','Survey desk'],['viva','mic','Viva practice']]
-const labels={ideas:'Develop an idea',guides:'All guides',index:'Survey references',export:'Review & export',fields:'Field reports',papers:'Reading list',compare:'Compare sources',plan:'Paper outline',notes:'My notes',methods:'Search log',check:'Citation check',quiz:'Quick quiz',oral:'Oral exam',review:'Review queue'}
-const sideItems={research:[['guides','library'],['ideas','key'],['index','list'],['export','download']],evidence:[['fields','globe'],['papers','library'],['compare','evidence']],survey:[['plan','pen'],['notes','notes'],['methods','search'],['check','done']],viva:[['quiz','list'],['oral','mic'],['review','again']]}
+const labels={path:'Four transports',ideas:'Develop an idea',guides:'All guides',index:'Survey references',export:'Review & export',fields:'Field reports',papers:'Reading list',compare:'Compare sources',plan:'Paper outline',notes:'My notes',methods:'Search log',check:'Citation check',quiz:'Quick quiz',oral:'Oral exam',review:'Review queue'}
+const sideItems={research:[['guides','library'],['path','book'],['ideas','key'],['index','list'],['export','download']],evidence:[['fields','globe'],['papers','library'],['compare','evidence']],survey:[['plan','pen'],['notes','notes'],['methods','search'],['check','done']],viva:[['quiz','list'],['oral','mic'],['review','again']]}
 function renderRail(){
  let prog=data.done.length,learn=screenPage==='learn'
  el('tabs').innerHTML=tabDefs.map(([id,ic,n])=>`<a href="#${id}${id==='learn'?'/'+data.last:''}" ${screenPage===id?'aria-current="page"':''}>${icon(ic)}${n}</a>`).join('')
@@ -60,11 +60,10 @@ function markLesson(next=false){
 function render(){
  if(el('modal').open)el('modal').close()
  let [t,i]=location.hash.slice(1).split('/')
- if(screenPage==='visual')Visual.leave()
  if(t==='visual'){
-  screenPage='visual'
-  Visual.mount()
-  return
+  history.replaceState(null,'','#research/path')
+  t='research'
+  i='path'
  }
  const projectPage=!t||t==='projects'||t==='project'
  el('frame').className=projectPage?(t==='project'?'personal':'lobby'):''
@@ -104,7 +103,6 @@ function readLabel(id){return data.read.includes(id)?icon('done')+'Original read
 function toggleRead(id){data.read=data.read.includes(id)?data.read.filter(k=>k!==id):[...data.read,id];save();el('read').innerHTML=readLabel(id);if(item==='papers')listPapers();if(el('pRead'))el('pRead').innerHTML=readLabel(id)}
 function inputNote(id,prompt){return `<div class="notebox"><label for="n-${id}">${prompt}</label><textarea rows="4" id="n-${id}" oninput="data.notes['${id}']=this.value;save()" placeholder="In my own words…">${esc(data.notes[id])}</textarea><small>${safeStorage?'Saved in this browser. Export from My notes.':'Storage unavailable. Export before closing.'}</small></div>`}
 function openIndex(which='all'){
- if(screenPage==='visual')return el('vxInput').focus()
  if(screenPage==='project'||screenPage==='projects')return Projects.search()
  panel(which==='all'?'Search Tor Atlas':'Glossary',`<input type="search" id="query" aria-label="Search" placeholder="${which==='all'?'Search lessons, terms or studies…':'Find a term…'}" oninput="lookup('${which}')"><div id="results"></div>`)
  lookup(which);el('query').focus()
@@ -113,7 +111,7 @@ function lookup(which){
  let q=el('query').value.toLowerCase().trim(),match=s=>s.toLowerCase().includes(q)
  let entries=Object.entries(terms).sort((a,b)=>a[0].localeCompare(b[0])).filter(t=>match(t.join(' '))).map(([k,v])=>`<details class="term"><summary>${k}</summary><p>${v}</p></details>`).join('')
  let ll=lessons.map(([name,t,sub,,,test],i)=>match(name+t+sub+test)?`<a href="#learn/${i}" onclick="el('modal').close()">${icon('book')}${name}</a>`:'').join('')
- let pp=Object.values(sources).filter(s=>match(s.title+s.venue+s.short+s.result)).map(s=>`<button onclick="openSource('${s.id}')">${s.short} · ${s.venue}</button>`).join('')
+ let pp=Object.values(sources).filter(s=>match(s.title+s.venue+s.short+s.result+' '+(chapters[s.id]?.units.flat().join(' ')||''))).map(s=>`<button onclick="openSource('${s.id}')">${s.short} · ${s.venue}</button>`).join('')
  let section=(title,body)=>body?'<div class="cap">'+title+'</div>'+body:''
  el('results').innerHTML=(which==='all'?section('Lessons',ll)+section('Terms',entries)+section('Sources',pp):entries)||'<p>No matches. Try a shorter word.</p>'
 }

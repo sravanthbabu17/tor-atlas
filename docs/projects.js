@@ -9,7 +9,7 @@ const Projects=(()=>{
  const button=(name,action,style='outline',ic='')=>`<button type="button" class="${style}" onclick="Projects.${action}">${ic?icon(ic):''}${name}</button>`
  const create=()=>button('New project','editProject(true)','primary','plus')
  const back=()=>`<a href="#projects" class="wsBack">${icon('bag')} All projects</a>`
- const builtinBar=()=>`<div class="wsSwitch">${back()}${Visual.link()}${button('New project','editProject(true)','wsSmall','plus')}</div>`
+ const builtinBar=()=>`<div class="wsSwitch">${back()}${button('New project','editProject(true)','wsSmall','plus')}</div>`
  const field=(k,label,v='',hint='',lines=0)=>`<label class="wsField">${label}${lines?`<textarea rows="${lines}" name="${k}" placeholder="${esc(hint)}">${esc(v)}</textarea>`:`<input name="${k}" value="${esc(v)}" placeholder="${esc(hint)}">`}</label>`
  const checkbox=(key,label,value)=>`<label class="wsTick"><input type="checkbox" name="${key}" ${value?'checked':''}>${label}</label>`
  const original=p=>p.url?ext(esc(p.url),'Open original ↗'):''
@@ -93,10 +93,9 @@ const Projects=(()=>{
   el('content').innerHTML=`<div class="wsHome">
    <div class="wsLine wsSpread"><div><div class="cap purple">Research workspace</div><h1>Your projects</h1></div>${unavailable?'':create()}</div>
    <p class="lead">Continue with Tor Atlas or start a separate collection of your own.</p>
-   ${Visual.banner()}
    <section class="wsFeatured"><div class="wsFeatureTop">
     <div><span class="wsChip">Built-in project</span><h2>Tor Atlas</h2><p>Tor Pluggable Transports: Censorship Resistance, Attacks, and Defenses</p>
-    <div class="wsLine"><a class="primary" href="${lesson}">${icon('book')} ${data.done.length?'Resume lessons':'Open lessons'}</a><small>${data.done.length} of ${lessons.length} lessons complete · ${rosters.guides.length} guides</small></div></div>
+    <div class="wsLine"><a class="primary" href="${lesson}">${icon('book')} ${data.done.length?'Resume lessons':'Open lessons'}</a><a class="outline" href="#research/path">Four transports →</a><small>${data.done.length} of ${lessons.length} lessons complete · ${rosters.guides.length} guides</small></div></div>
     <svg class="wsArt" viewBox="0 0 220 140" aria-hidden="true"><g fill="none" stroke="#b09ce7" stroke-width="1.5"><ellipse cx="110" cy="70" rx="100" ry="33" transform="rotate(-25 110 70)"/><ellipse cx="110" cy="70" rx="100" ry="33" transform="rotate(25 110 70)"/><circle cx="110" cy="70" r="52" fill="#ffffff"/></g><image href="mark.svg" x="80" y="35" width="60" height="68"/><circle cx="36" cy="98" r="7" fill="#127366"/><circle cx="178" cy="37" r="6" fill="#683cce"/><circle cx="36" cy="24" r="4" fill="#8f6dd8"/><circle cx="198" cy="112" r="5" fill="#ffa450"/></svg>
    </div><div class="wsQuick">${panelLinks()}</div></section>
    <div class="wsLine wsSpread wsLocal"><h2>My projects</h2>${unavailable?'':`<button onclick="el('restoreProject').click()">${icon('download')} Restore backup</button><input id="restoreProject" hidden type="file" accept=".json,application/json" onchange="Projects.restore(this.files[0]);this.value=''">`}</div>
@@ -131,7 +130,7 @@ const Projects=(()=>{
   el('tabs').innerHTML=tabs.map(([key,ic,label])=>`<a href="${url(key)}" ${view===key?'aria-current="page"':''}>${icon(ic)}${label}</a>`).join('')
   const html=view==='papers'?(p?reading(p):library()):view==='evidence'?evidence():view==='survey'?desk():viva()
   el('content').innerHTML=`<div class="wsBody"><div class="wsRow"><div class="wsIdentity">${back()}<span>/</span><strong>${esc(active.name)}</strong></div>
-  <div class="wsLine">${Visual.link()}${button('Backup','backup()','wsSmall','download')}${button('Settings','settings()','wsSmall','pen')}</div></div>
+  <div class="wsLine">${button('Backup','backup()','wsSmall','download')}${button('Settings','settings()','wsSmall','pen')}</div></div>
   ${html}</div>`
  }
  function settings(){
@@ -244,7 +243,7 @@ const Projects=(()=>{
    <div class="wsLine wsActions"><a href="${url('evidence',p.id)}">Evidence</a><a href="${url('survey')}">Survey desk</a><a href="${url('viva',p.id)}">Practise aloud</a></div>
    ${p.excerpt?`<details class="fold"><summary>Saved source passage</summary><div><p class="wsText">${esc(p.excerpt)}</p></div></details>`:''}
    <section class="wsFocus"><h2>${p.guide?'Explore this source':'Explain this paper'}</h2><p>${p.guide?'Ask about a confusing section or compare the explanation with the original.':'Use the source text to get a reading guide. A title alone cannot establish findings.'}</p>
-   <div class="wsLine">${button(p.guide?'Ask a question':'Explain this paper',`explain('${p.id}')`,'primary','talk')}${p.excerpt?.trim()?button('Picture this passage',`picture('${p.id}')`,'outline','eye'):''}${button('Add explanation',`explain('${p.id}',true)`)}</div></section>
+   <div class="wsLine">${button(p.guide?'Ask a question':'Explain this paper',`explain('${p.id}')`,'primary','talk')}${button('Add explanation',`explain('${p.id}',true)`)}</div></section>
    ${p.guide?`<section class="wsGuide">${Study.guide(p.guide)}</section>`:''}
    <section class="wsBox"><h2>My reading notes</h2><p class="wsText">${esc(p.notes||'Explain the main result in your own words. What still needs checking?')}</p>
     <div class="wsLine">${button('Edit notes',`notes('${p.id}')`)}${button('Record evidence',`extract('${p.id}')`)}</div></section>
@@ -262,7 +261,6 @@ const Projects=(()=>{
  function notes(id){
   form('My reading notes',field('notes','In my own words',source(id).notes,'',9),'Save notes',d=>changePaper(id,d))
  }
- function picture(id){Visual.open(source(id).excerpt)}
  function explain(id,paste=false){
   const p=source(id),cancel=new AbortController()
   form('Explain this paper',`<h3>${esc(p.title)}</h3>
@@ -389,5 +387,5 @@ const Projects=(()=>{
    <section class="wsBox"><div class="wsLine wsSpread"><h2>Search log</h2>${button('Log a search','logSearch()','outline','plus')}</div>
     ${d.searches.map(s=>`<p><b>${esc(s.venue)} · ${esc(s.date)}</b><br>${esc(s.q)}<small>${esc(s.kept)} retained from ${esc(s.found)} results · ${esc(s.why)}</small></p>`).join('')||'<small>Record actual searches for the review workbook.</small>'}</section>`
  }
- return {route,builtinBar,editProject,settings,remove,backup,restore,openPDF,search,filter,selectAll,selectOne,exportDialog,editPaper,choose,lookupDOI,markRead,screen,notes,explain,picture,extract,grade,plan,logSearch}
+ return {route,builtinBar,editProject,settings,remove,backup,restore,openPDF,search,filter,selectAll,selectOne,exportDialog,editPaper,choose,lookupDOI,markRead,screen,notes,explain,extract,grade,plan,logSearch}
 })()

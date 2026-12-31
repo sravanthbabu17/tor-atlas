@@ -17,8 +17,8 @@ const Study=(()=>{
  function fromAtlas(k){
   const s=paperDB[k],r=closeReadings[k]
   return {origin:'Atlas guide',key:k,problem:s.question,plain:s.concept,method:s.method,finding:s.result,limit:s.caution,locator:s.where,idea:s.example,
-   sections:(r?.rows||[]).map(([p,title,body,think])=>({title,body,think,locator:p?'PDF p. '+p:''})),
-   viva:[{q:s.challenge,a:[s.result,s.caution].join(' ')}]}
+   sections:[...(chapters[k]?.units||[]),...(r?.rows||[])].map(([p,title,body,think])=>({title,body,think,locator:p?'PDF p. '+p:''})),
+   viva:[...(chapters[k]?[{q:chapters[k].question,a:chapters[k].answer}]:[]),{q:s.challenge,a:[s.result,s.caution].join(' ')}]}
  }
  function normalize(obj,origin){
   const str=v=>typeof v==='string'?v.trim():''
@@ -110,7 +110,7 @@ const Study=(()=>{
   const key=g.origin==='Atlas guide'&&g.key
   const head='<div class="wsLine"><b class="wsChip">'+esc(g.origin)+'</b><small>Check against the original before citing.</small></div>'
   return head+section('Why this matters',g.problem)+section('In plain English',g.plain)+section('How the study works',g.method)+
-   (key?paperEvidence(key)+miniChart(key):g.sections.map((s,i)=>`<details class="fold" ${i?'':'open'}><summary>${esc(s.title)}</summary><div><small>${esc(s.locator)}</small><p class="wsText">${esc(s.body)}</p>${s.think?'<div class="readingTask">'+esc(s.think)+'</div>':''}</div></details>`).join(''))+
+   (key?guidedSections(key,true)+miniChart(key):g.sections.map((s,i)=>`<details class="fold" ${i?'':'open'}><summary>${esc(s.title)}</summary><div><small>${esc(s.locator)}</small><p class="wsText">${esc(s.body)}</p>${s.think?'<div class="readingTask">'+esc(s.think)+'</div>':''}</div></details>`).join(''))+
    section('Finding to check',g.finding)+section('Where to look',g.locator)+section('What this leaves open',g.limit)+section(key?'Memory example':'Comparison to explore',g.idea)+
    (key?'<p><a href="'+pGuideLink(key)+'">View the original guide in Tor Atlas ↗</a></p>':'')
  }

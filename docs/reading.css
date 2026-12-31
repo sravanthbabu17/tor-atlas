@@ -1,0 +1,54 @@
+.rdTabs,.rdBar,.rdJump{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rdTabs{margin:23px 0 16px;gap:6px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:16px;padding:6px}
+.rdTabs a{text-align:center;color:var(--muted);padding:10px 4px;border-radius:11px}
+.rdTabs a[aria-current]{background:var(--violet);color:white;box-shadow:0 3px 9px #44238424}
+.rdPath summary,.rdStudy summary{font-weight:650;cursor:pointer}
+.rdPath .pFocus details{margin-top:16px;color:#4d3585}
+.rdPath .pReturn{margin:27px 0 12px}
+.rdPath h2{margin:0}
+.rdList{border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.rdList>a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;color:var(--ink);padding:21px;text-decoration:none;scroll-margin-top:90px}
+.rdList>a+a{border-top:1px solid var(--line)}
+.rdList>a:hover,.rdList>a:focus-visible{background:var(--paper);outline-offset:-3px}
+.rdList b{display:grid;place-items:center;background:var(--light);color:var(--violet);width:40px;height:40px;border-radius:13px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.rdList strong{display:block;font-size:1.13rem;letter-spacing:-.02em;line-height:1.38;margin-top:3px}
+.rdList small,.rdList p,.rdHint{color:var(--muted);font-weight:450}
+.rdList p{margin:6px 0 0;font-size:.97rem}
+.rdList>a>span{font-size:1.3rem;color:var(--violet)}
+.rdTag{display:inline-block;font-size:.82rem;font-weight:650;color:#106356;background:#e4f6f1;border-radius:7px;padding:4px 9px;margin-top:9px}
+.rdPractice{margin:24px 0}
+.rdPractice li{padding:4px 0}
+.rdStudy,.rdStudy details,#rdQuiz{scroll-margin-top:95px}
+.rdStudy #rdCount{margin:0}
+.rdHint{font-size:.94rem}
+.rdJump{font-weight:600;margin:16px 0}
+.rdJump select{flex:1;min-width:0;max-width:100%;border:1px solid #d5cedf;border-radius:10px;background:white;padding:10px;overflow:hidden;text-overflow:ellipsis}
+.rdStudy .fold>div>p{font-size:1.04rem;line-height:1.78;color:#39354c;max-width:72ch}
+.rdStudy .rdBar{padding:6px 0 2px;justify-content:space-between;font-size:.91rem}
+.rdBar button{color:var(--violet);min-height:36px}
+@media(max-width:620px){
+ .rdTabs{grid-template-columns:repeat(2,1fr)}
+ .rdList>a{grid-template-columns:30px 1fr;gap:9px;padding:16px 11px}
+ .rdList b{width:29px;height:29px;font-size:.8rem;border-radius:9px}
+ .rdList>a>span{display:none}
+ .rdList strong{font-size:1rem}
+ .rdStudy .rdBar{gap:9px 16px}
+ .rdJump select{flex-basis:100%}
+ .rdStudy .fold>div>p{font-size:1rem}
+}
+.rdTabs a{justify-content:center}
+.rdTabs a[aria-current]::after{display:none}
+.rdPath summary::before{content:'＋';margin-right:8px;font-weight:700}
+.rdPath details[open]>summary::before{content:'−'}
+.rdMatrix{margin-top:14px;border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:16px 21px}
+.rdMatrix summary{color:var(--teal)}
+.rdMatrix section{margin-top:13px;border-top:1px solid var(--line);padding-top:13px}
+.rdMatrix p{margin:4px 0}
+.rdMatrix a{font-size:.92rem}
+.rdStudy .rdJump select{appearance:auto}
+.rdStudy #rdCount{margin-bottom:5px}
+.rdStudy .rdBar a{font-size:.9rem}
+.rdStudy .rdBar button{font-size:.91rem}
+.rdPath .rdList a:focus-visible{outline-offset:-3px}
+#walk.rdStudy,.rdStudy .fold,#rdQuiz{scroll-margin:88px 0 0}
+@media(max-width:750px){#walk.rdStudy,.rdStudy .fold,#rdQuiz{scroll-margin-top:15px}}
