@@ -62,7 +62,7 @@ function readingPath(){
  const [name,title,description,keys,gap]=transportPaths[currentTransport]
  const ids=keys.split(' ')
  return `<div class="pWrap rdPath">${pageTitle('Research papers · 31 Dec 2026','Four transports','Start with the design. Compare a measured failure with a defense, then decide what the evidence leaves open.')}
- <nav class="rdTabs" aria-label="Transport">${Object.entries(transportPaths).map(([k,v])=>`<a href="#research/path/${k}" ${k===currentTransport?'aria-current="page"':''}>${esc(v[0])}</a>`).join('')}</nav>
+ <nav class="rdTabs" aria-label="Transport">${Object.entries(transportPaths).map(([k,v])=>`<a href="#research/path/${k}/library" ${k===currentTransport?'aria-current="page"':''}>${esc(v[0])}</a>`).join('')}</nav>
  <section class="pFocus"><div class="cap purple">${name} · Study question</div><h2>${esc(title)}</h2><p>${esc(description)}</p>
  <details><summary>Try a research question</summary><p>${esc(gap)}</p></details></section>
  ${questionMap(currentTransport)}
@@ -141,8 +141,8 @@ const evidenceMap={
   ['perf','§§4.3–4.6','Keep incomplete files in the analysis. Historical polling and transfer costs require fresh measurements before quoting current speeds.']
  ]
 }
-function questionMap(key){
+function questionMap(key,style='rdMatrix'){
  const labels=['What can be detected?','What was actually blocked?','What does the defense address?','What remains uncertain?','What does the user experience?']
- return `<details class="rdMatrix"><summary>Explore the five survey questions</summary>
+ return `<details class="${style}"><summary>Explore the five survey questions</summary>
  ${evidenceMap[key].map(([id,where,note],i)=>`<section><b>${i+1}. ${labels[i]}</b><p>${esc(note)}</p><a href="${pGuideLink(id)}">${esc(sources[id].short)} · ${esc(where)} →</a></section>`).join('')}</details>`
 }

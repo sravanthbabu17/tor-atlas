@@ -64,7 +64,7 @@ function pToolbar(){
  return `<div class="pToolbar"><a href="#research/export"><strong data-total>${selectedPapers().length}</strong> selected · Review &amp; export</a><button type="button" class="primary" data-book onclick="downloadPapers()">${icon('download')} Export Excel</button></div>`
 }
 function papersView(){
- if(item==='path'){pLastList='path';return readingPath()}
+ if(item==='path'){pLastList='path';return Session.load()}
  const id=location.hash.split('/')[2]
  if(item==='guides'&&Object.hasOwn(guides,id)){rememberPaper=id;return pDetail(id)}
  if(item==='export')return pReview()
@@ -78,7 +78,7 @@ function papersView(){
  <a class="pBadge" href="#research/${idx?'guides':'index'}">${icon(idx?'book':'list')}${idx?'All guides':'138 references'}</a></div>
  ${idx?`<p class="lead">Search by reference number, title or author. ${Object.keys(byNumber).length} entries link to guides. Other entries are citation leads transcribed from the survey. Verify dates, titles and publication status before citing. Entries [77] and [136] appear to describe the same work.</p>
  <div class="pNav"><a href="${pGuideLink('review')}">Read the survey guide</a>${ext(sources.review.url,'Open survey')}</div>`:
- `<div class="pStart"><div><b>Study the four transports</b><p>Follow the research by transport. Check each section, test a claim and find the evidence you still need.</p><div class="pNav pLaunch"><a class="primary" href="#research/path">Four transports →</a><a href="#research/ideas">Develop an idea →</a></div><div class="pNav"><a href="${pGuideLink('tor')}">Start with Tor →</a><button onclick="pFilter('First six')">Show the first six</button></div></div>
+ `<div class="pStart"><div><b>Study the four transports</b><p>Follow the research by transport. Check each section, test a claim and find the evidence you still need.</p><div class="pNav pLaunch"><a class="primary" href="#research/path">Study in focus mode</a><a href="#research/ideas">Develop an idea →</a></div><div class="pNav"><a href="${pGuideLink('tor')}">Start with Tor →</a><button onclick="pFilter('First six')">Show the first six</button></div></div>
  <svg viewBox="0 0 170 112" aria-hidden="true"><ellipse cx="92" cy="99" rx="68" ry="7" fill="#ddd4f7"/><g stroke="#463265" stroke-width="2.1" stroke-linejoin="round"><path fill="#94dccc" d="M22 69 98 50l51 18v15L73 102 22 84Z"/><path fill="#fff" d="m73 89 73-18v9L73 99Z"/><path fill="#ffcf80" d="m29 48 73-17 49 18v15L78 82 29 64Z"/><path fill="#fff" d="m78 69 70-17v9L78 79Z"/><path fill="#a88beb" d="m19 30 80-19 49 17v16L68 64 19 47Z"/><path fill="#fff" d="m68 50 77-19v10L68 61Z"/><path fill="#ff9281" d="m102 39 15-4v24l-7-3-8 7Z"/><path fill="none" d="m19 30 49 18 80-20M29 48l49 19 73-18M22 69l51 18 76-19M57 30l32-8M67 34l22-6"/></g></svg></div>
  <div class="pNav pChips">${['All guides','2025–2026','Web sources','Selected'].map(c=>`<button data-quick="${c}" onclick="pFilter('${c}')">${c}</button>`).join('')}</div>`}
  <div class="pFilters"><input type="search" id="pFind" placeholder="${idx?'Try [16] or Snowflake':'Search title, author or idea'}" aria-label="Search papers" value="${esc(f.q)}" oninput="pList()"><select aria-label="Filter by collection" id="pKind" onchange="pList()">${pOptions(cats,f.filter)}</select><select id="pTopic" aria-label="Filter by topic" onchange="pList()">${pOptions(topics,f.topic)}</select></div>
@@ -155,6 +155,7 @@ function pDetail(id){
  <div class="pNav pOrigin">${pDirect(s)}${extra?ext(extra[1],extra[0]):''}${pCheck(id,true)}</div>
  <div class="pFocus"><div class="cap purple">${esc(s.design)}</div><h2>${esc(s.question)}</h2><p>${esc(reading?.lead||s.where)}</p></div>
  <div class="pNav pLaunch">${chapters[id]?'<a class="primary" href="#research/path">Four transports</a>':''}${reading||chapters[id]?`<button class="outline" onclick="jumpTo('walk')">${previewGuides.has(id)?'Read the preview':'Read by section'} ↓</button>`:''}<a href="${ideaLink(ideaKey)}">Develop an idea →</a></div>
+ ${Session.isGuide(id)?`<div class="fsLib"><a href="${Session.idLink(id,Session.first(id))}">${icon('clock')} Study one section at a time</a></div>`:''}
  <h2 class="pSec">Before you read</h2>
  <a class="pLesson" href="#learn/${s.lesson}">${icon('book')} Lesson ${s.lesson+1} · ${esc(lessons[s.lesson][0])}</a>
  ${s.base.length?`<div class="pBases">${s.base.map(linkTo).join('')}</div>`:'<p>Start here. No prior paper is required.</p>'}
@@ -173,7 +174,7 @@ function pDetail(id){
 let pLastList='guides'
 function pBack(){
  const key=rememberPaper
- location.hash='research/'+pLastList+(pLastList==='path'?'/'+currentTransport:'')
+ location.hash='research/'+pLastList+(pLastList==='path'?'/'+currentTransport+'/library':'')
  window.addEventListener('hashchange',()=>el('paper-'+key)?.scrollIntoView({block:'center'}),{once:true})
 }
 function pReview(){
@@ -193,7 +194,7 @@ function pReviewList(){
   <label class="field">Study ID<input maxlength="60" oninput="pChange('${k}','study',this.value)" placeholder="Group related reports" value="${esc(d.study)}"></label></div>
   <label class="field">Reason or screening comment<input maxlength="450" placeholder="Why keep or exclude it?" oninput="pChange('${k}','reason',this.value)" value="${esc(d.reason)}"></label>
   <small class="pWarn" id="warn-${k}">${pWarning(k)}</small></article>`
- }).join(''):'<div class="pInfo">No records selected yet. <a href="#research">Choose papers to export →</a></div>'
+ }).join(''):'<div class="pInfo">No records selected yet. <a href="#research/guides">Choose papers to export →</a></div>'
 }
 function pWarning(k){
  const d=data.decisions[k]||{},status=getStatus(k)

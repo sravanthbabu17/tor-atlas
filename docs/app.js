@@ -30,12 +30,12 @@ let toast
 function notify(s){clearTimeout(toast);el('notice').textContent=s;el('notice').className="shown";toast=setTimeout(()=>el('notice').className='',3000)}
 const tabDefs=[['learn','book','Lessons'],['research','library','Research papers'],['evidence','evidence','Evidence'],['survey','pen','Survey desk'],['viva','mic','Viva practice']]
 const labels={path:'Four transports',ideas:'Develop an idea',guides:'All guides',index:'Survey references',export:'Review & export',fields:'Field reports',papers:'Reading list',compare:'Compare sources',plan:'Paper outline',notes:'My notes',methods:'Search log',check:'Citation check',quiz:'Quick quiz',oral:'Oral exam',review:'Review queue'}
-const sideItems={research:[['guides','library'],['path','book'],['ideas','key'],['index','list'],['export','download']],evidence:[['fields','globe'],['papers','library'],['compare','evidence']],survey:[['plan','pen'],['notes','notes'],['methods','search'],['check','done']],viva:[['quiz','list'],['oral','mic'],['review','again']]}
+const sideItems={research:[['path','book'],['guides','library'],['ideas','key'],['index','list'],['export','download']],evidence:[['fields','globe'],['papers','library'],['compare','evidence']],survey:[['plan','pen'],['notes','notes'],['methods','search'],['check','done']],viva:[['quiz','list'],['oral','mic'],['review','again']]}
 function renderRail(){
  let prog=data.done.length,learn=screenPage==='learn'
  el('tabs').innerHTML=tabDefs.map(([id,ic,n])=>`<a href="#${id}${id==='learn'?'/'+data.last:''}" ${screenPage===id?'aria-current="page"':''}>${icon(ic)}${n}</a>`).join('')
  el('searchBtn').innerHTML=icon('search')+'<span>Search</span><kbd>/</kbd>'
- let pill=`<section class="progress"><div><strong>Study progress</strong><span>${prog} / ${lessons.length}</span></div><progress aria-label="Lessons completed" value="${prog}" max="${lessons.length}"></progress></section>`
+ let pill=`<section class="progress"><div><strong>Lessons</strong><span>${prog} / ${lessons.length}</span></div><progress aria-label="Lessons completed" value="${prog}" max="${lessons.length}"></progress></section>`
  let links=learn?lessons.map(([short],i)=>`<a href="#learn/${i}" class="lessonLink ${i===item?'current':''} ${data.done.includes(i)?'done':''}" ${item===i?'aria-current="step"':''}><span>${data.done.includes(i)?icon('check'):i+1}</span>${short}</a>`).join(''):sideItems[screenPage].map(([key,ic])=>`<a href="#${screenPage}/${key}" class="${item===key?'current':''}">${icon(ic)}${labels[key]}</a>`).join('')
  el('rail').innerHTML=`<div class="railWrap">${Projects.builtinBar()}${pill}<button class="mobileNav" onclick="this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',this.parentNode.classList.contains('open'))" aria-expanded="false">${icon('list')}${learn?'Study path':labels[item]}${icon('down')}</button><div class="railNav"><div class="cap">${learn?'Study path':tabDefs.find(t=>t[0]===screenPage)[2]}</div><div class="sideLinks ${learn?'line':''}">${links}</div><div class="resources"><div class="cap">Resources</div><button onclick="quickGuide()">${icon('key')}How to use</button><button onclick="openIndex('glossary')">${icon('gloss')}Glossary</button>${screenPage!=='evidence'?'<a href="#evidence/papers">'+icon('library')+'Reading list</a>':''}${screenPage!=='survey'?'<a href="#survey/notes">'+icon('notes')+'My notes</a>':''}</div></div></div>`
 }
@@ -58,6 +58,7 @@ function markLesson(next=false){
  else notify(d?'Lesson reopened':'Lesson complete')
 }
 function render(){
+ Session.leave()
  if(el('modal').open)el('modal').close()
  let [t,i]=location.hash.slice(1).split('/')
  if(t==='visual'){
@@ -84,7 +85,7 @@ function render(){
  if(learn&&item===0)drawMap()
  if(learn&&item===4)calc()
  if(item==='papers')listPapers()
- if(screenPage==='research')mountPapers()
+ if(screenPage==='research'){mountPapers();Session.mount()}
  if(item==='compare')comparison()
  el('content').focus({preventScroll:true});window.scrollTo(0,0)
 }
@@ -122,7 +123,7 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&
 render()
 
 function quickGuide(){
- panel('How to use Tor Atlas', `<h3>1. Follow one request</h3><p>Open <a href="#learn/0" onclick="el('modal').close()">Tor basics</a>. Select Direct, Tor and Tor + bridge. Use Next stop to explain what each computer can see. On a phone, use Study path to choose a lesson.</p>
+ panel('How to use Tor Atlas', `<h3>Study one transport</h3><p>Open <a href="#research/path" onclick="el('modal').close()">Four transports</a>. Choose a pace, then study one section at a time. Test yourself, check the original and save a claim in My evidence. Both settings cover every guide section.</p><h3>1. Follow one request</h3><p>Open <a href="#learn/0" onclick="el('modal').close()">Tor basics</a>. Select Direct, Tor and Tor + bridge. Use Next stop to explain what each computer can see. On a phone, use Study path to choose a lesson.</p>
  <h3>2. Test an idea</h3><p>In <a href="#learn/1" onclick="el('modal').close()">Bridges &amp; blocking</a>, compare Bridge + obfs4 with Address exposed. What changed even though the encryption stayed the same?</p>
  <h3>3. Study the evidence</h3><p>Use the <a href="#learn/7" onclick="el('modal').close()">35-page reading guide</a> alongside the original. In <a href="#evidence/compare" onclick="el('modal').close()">Compare sources</a>, start with the PTPerf and Snowflake pair. Write one finding and one caveat from each original.</p>
  <h3>Build a reading list</h3><p>Open <a href="#research" onclick="el('modal').close()">Research papers</a>. Follow the foundation links and open the cited pages. Then <a href="#research/ideas" onclick="el('modal').close()">develop an idea</a> by comparing evidence across papers. Tick records, choose Review &amp; export, and record decisions before downloading a PRISMA-style Excel workbook. Selection alone never counts as inclusion.</p>
