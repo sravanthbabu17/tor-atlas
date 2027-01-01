@@ -155,7 +155,7 @@ function pDetail(id){
  <div class="pNav pOrigin">${pDirect(s)}${extra?ext(extra[1],extra[0]):''}${pCheck(id,true)}</div>
  <div class="pFocus"><div class="cap purple">${esc(s.design)}</div><h2>${esc(s.question)}</h2><p>${esc(reading?.lead||s.where)}</p></div>
  <div class="pNav pLaunch">${chapters[id]?'<a class="primary" href="#research/path">Four transports</a>':''}${reading||chapters[id]?`<button class="outline" onclick="jumpTo('walk')">${previewGuides.has(id)?'Read the preview':'Read by section'} ↓</button>`:''}<a href="${ideaLink(ideaKey)}">Develop an idea →</a></div>
- ${Session.isGuide(id)?`<div class="fsLib"><a href="${Session.idLink(id,Session.first(id))}">${icon('clock')} Study one section at a time</a></div>`:''}
+ ${Session.isGuide(id)?`<div class="fsLib rrStart"><a href="${PaperReader.link(id)}">${icon('book')} Read side by side</a><a href="${Session.idLink(id,Session.first(id))}">${icon('clock')} Study one section at a time</a></div>`:''}
  <h2 class="pSec">Before you read</h2>
  <a class="pLesson" href="#learn/${s.lesson}">${icon('book')} Lesson ${s.lesson+1} · ${esc(lessons[s.lesson][0])}</a>
  ${s.base.length?`<div class="pBases">${s.base.map(linkTo).join('')}</div>`:'<p>Start here. No prior paper is required.</p>'}

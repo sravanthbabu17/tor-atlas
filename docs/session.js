@@ -151,6 +151,7 @@ const Session=(()=>{
     <div class="fsTimes" role="group" aria-label="Choose a time goal">${[60,90].map(n=>`<button aria-pressed="${st.pace===n}" onclick="Session.setPace(${n})">${n} min</button>`).join('')}</div>
     <small>Both paces include every guide section. Allow extra time to check the originals.</small>
     <a class="primary fsStart" href="${resume()}">${icon('play')} ${continuing?'Continue studying':'Start studying'}</a>
+    <a class="rrLaunch" href="${PaperReader.start(t)}">${icon('book')} Read side by side</a>
     </div>
     <div class="fsDiagram" id="fsMap">${mapView()}</div>
   </section>
@@ -216,7 +217,7 @@ const Session=(()=>{
     ${s===0?`<h1>${esc(parts.slice(1).join(' · ')||name)}</h1>
     <p class="fsBody">${esc(copy)}</p>
     ${canChart?`<details class="fsDetails"><summary>Explore the figure</summary>${miniChart(paper)}</details>`:''}
-    <div class="fsTools">${original(paper,index)}<button onclick="Session.context()">Paper details</button><button onclick="Session.reviewNote()">My note</button><button onclick="openIndex('glossary')">Glossary</button></div>`:
+    <div class="fsTools"><a class="fsOriginal" href="${PaperReader.link(paper,index)}">${icon('book')} Read side by side</a>${original(paper,index)}<button onclick="Session.context()">Paper details</button><button onclick="Session.reviewNote()">My note</button><button onclick="openIndex('glossary')">Glossary</button></div>`:
     `<h1 class="fsQuestion">${esc(q)}</h1>
      ${s===1?'<p class="fsBody">Say your answer aloud. Include one reason or example.</p>':`<div class="fsAnswer"><b>Reasoning to compare</b><p>${esc(recallKeys[paper][index])}</p></div>
      <details class="fsDetails"><summary>Reopen this section</summary><p>${esc(copy)}</p></details><div class="fsTools">${original(paper,index)}<button onclick="Session.reviewNote()">My note</button></div>`}`}

@@ -60,6 +60,7 @@ function markLesson(next=false){
 function render(){
  Session.leave()
  if(el('modal').open)el('modal').close()
+ if(PaperReader.route())return
  let [t,i]=location.hash.slice(1).split('/')
  if(t==='visual'){
   history.replaceState(null,'','#research/path')
@@ -123,7 +124,7 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&
 render()
 
 function quickGuide(){
- panel('How to use Tor Atlas', `<h3>Study one transport</h3><p>Open <a href="#research/path" onclick="el('modal').close()">Four transports</a>. Choose a pace, then study one section at a time. Test yourself, check the original and save a claim in My evidence. Both settings cover every guide section.</p><h3>1. Follow one request</h3><p>Open <a href="#learn/0" onclick="el('modal').close()">Tor basics</a>. Select Direct, Tor and Tor + bridge. Use Next stop to explain what each computer can see. On a phone, use Study path to choose a lesson.</p>
+ panel('How to use Tor Atlas', `<h3>Read the original</h3><p>Choose <a href="#paper/snow/15">Read side by side</a> for the paper and notes together. Open your own PDF if the publisher prevents embedding. Copy any confusing passage into our chat.</p><h3>Study one transport</h3><p>Open <a href="#research/path" onclick="el('modal').close()">Four transports</a>. Choose a pace, then study one section at a time. Test yourself, check the original and save a claim in My evidence. Both settings cover every guide section.</p><h3>1. Follow one request</h3><p>Open <a href="#learn/0" onclick="el('modal').close()">Tor basics</a>. Select Direct, Tor and Tor + bridge. Use Next stop to explain what each computer can see. On a phone, use Study path to choose a lesson.</p>
  <h3>2. Test an idea</h3><p>In <a href="#learn/1" onclick="el('modal').close()">Bridges &amp; blocking</a>, compare Bridge + obfs4 with Address exposed. What changed even though the encryption stayed the same?</p>
  <h3>3. Study the evidence</h3><p>Use the <a href="#learn/7" onclick="el('modal').close()">35-page reading guide</a> alongside the original. In <a href="#evidence/compare" onclick="el('modal').close()">Compare sources</a>, start with the PTPerf and Snowflake pair. Write one finding and one caveat from each original.</p>
  <h3>Build a reading list</h3><p>Open <a href="#research" onclick="el('modal').close()">Research papers</a>. Follow the foundation links and open the cited pages. Then <a href="#research/ideas" onclick="el('modal').close()">develop an idea</a> by comparing evidence across papers. Tick records, choose Review &amp; export, and record decisions before downloading a PRISMA-style Excel workbook. Selection alone never counts as inclusion.</p>
